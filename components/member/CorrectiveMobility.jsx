@@ -768,8 +768,8 @@ function CorrectiveExercise({
       style={{
         ...styles.exerciseCard,
         borderColor: complete
-          ? "#F4C20D"
-          : "#2A2A2A",
+          ? "#b88718"
+          : "#e4e7ec",
       }}
     >
       <div
@@ -791,11 +791,11 @@ function CorrectiveExercise({
           style={{
             ...styles.checkbox,
             background: complete
-              ? "#F4C20D"
-              : "#050505",
+              ? "#b88718"
+              : "#17212f",
             color: complete
-              ? "#050505"
-              : "#FFFFFF",
+              ? "#17212f"
+              : "#17212f",
             opacity:
               saving || disabled
                 ? 0.65
@@ -1100,7 +1100,7 @@ function getLocalWeekStartString() {
 
 const styles = {
   goldLabel: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontWeight: "900",
     letterSpacing: "1.5px",
     fontSize: "11px",
@@ -1108,14 +1108,14 @@ const styles = {
   },
 
   title: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize:
       "clamp(32px, 6vw, 52px)",
     margin: "8px 0 10px",
   },
 
   description: {
-    color: "#BDBDBD",
+    color: "#667085",
     lineHeight: 1.6,
     maxWidth: "800px",
   },
@@ -1129,9 +1129,9 @@ const styles = {
   },
 
   statCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "12px",
     padding: "18px",
     display: "flex",
@@ -1139,20 +1139,20 @@ const styles = {
   },
 
   statValue: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "30px",
   },
 
   statLabel: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "10px",
     marginTop: "4px",
   },
 
   progressCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "14px",
     padding: "20px",
     marginBottom: "20px",
@@ -1168,18 +1168,18 @@ const styles = {
 
   progressText: {
     display: "block",
-    color: "#FFFFFF",
+    color: "#17212f",
     marginTop: "6px",
   },
 
   progressPercent: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "24px",
   },
 
   progressBackground: {
     height: "9px",
-    background: "#2A2A2A",
+    background: "#e4e7ec",
     borderRadius: "20px",
     overflow: "hidden",
     marginTop: "15px",
@@ -1187,56 +1187,56 @@ const styles = {
 
   progressFill: {
     height: "100%",
-    background: "#F4C20D",
+    background: "#b88718",
     borderRadius: "20px",
     transition:
       "width 0.3s ease",
   },
 
   focusCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "14px",
     padding: "22px",
     marginBottom: "20px",
   },
 
   focusTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     marginBottom: 0,
   },
 
   coachNote: {
-    background: "#111111",
+    background: "#17212f",
     borderLeft:
-      "4px solid #F4C20D",
+      "4px solid #b88718",
     padding: "20px",
     borderRadius: "8px",
     marginBottom: "25px",
   },
 
   message: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #F4C20D",
+      "1px solid #b88718",
     borderRadius: "12px",
     padding: "13px 16px",
-    color: "#F4C20D",
+    color: "#b88718",
     fontWeight: "700",
     marginBottom: "15px",
   },
 
   routineCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "16px",
     overflow: "hidden",
   },
 
   routineHeader: {
-    background: "#050505",
+    background: "#17212f",
     padding: "18px 20px",
     display: "flex",
     justifyContent:
@@ -1244,23 +1244,23 @@ const styles = {
     alignItems: "center",
     gap: "15px",
     borderBottom:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
   },
 
   routineTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     margin: "5px 0 0",
   },
 
   movementCount: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontWeight: "900",
     fontSize: "22px",
   },
 
   completedBanner: {
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#b88718",
+    color: "#17212f",
     textAlign: "center",
     padding: "11px",
     fontWeight: "900",
@@ -1269,9 +1269,9 @@ const styles = {
   },
 
   exerciseCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     padding: "22px",
     borderLeft: "none",
     borderRight: "none",
@@ -1291,7 +1291,7 @@ const styles = {
     minWidth: "30px",
     borderRadius: "7px",
     border:
-      "1px solid #F4C20D",
+      "1px solid #b88718",
     fontWeight: "900",
     fontSize: "16px",
     display: "flex",
@@ -1304,8 +1304,8 @@ const styles = {
     height: "34px",
     minWidth: "34px",
     borderRadius: "50%",
-    background: "#2A2A2A",
-    color: "#FFFFFF",
+    background: "#e4e7ec",
+    color: "#17212f",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
@@ -1318,14 +1318,14 @@ const styles = {
   },
 
   exerciseName: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "21px",
     margin: "4px 0 10px",
   },
 
   completeBadge: {
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#b88718",
+    color: "#17212f",
     borderRadius: "999px",
     padding: "7px 10px",
     fontSize: "10px",
@@ -1339,8 +1339,8 @@ const styles = {
   },
 
   tag: {
-    background: "#2A2A2A",
-    color: "#FFFFFF",
+    background: "#e4e7ec",
+    color: "#17212f",
     borderRadius: "20px",
     padding: "5px 9px",
     fontSize: "10px",
@@ -1355,9 +1355,9 @@ const styles = {
   },
 
   prescriptionItem: {
-    background: "#050505",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "10px",
     padding: "12px",
     display: "flex",
@@ -1365,12 +1365,12 @@ const styles = {
   },
 
   prescriptionValue: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "18px",
   },
 
   prescriptionLabel: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "9px",
     marginTop: "3px",
   },
@@ -1380,32 +1380,32 @@ const styles = {
   },
 
   smallHeading: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "11px",
   },
 
   bodyText: {
-    color: "#BDBDBD",
+    color: "#667085",
     lineHeight: 1.6,
     whiteSpace: "pre-line",
   },
 
   exerciseCoachNote: {
-    background: "#050505",
+    background: "#17212f",
     borderLeft:
-      "3px solid #F4C20D",
+      "3px solid #b88718",
     padding: "14px",
     marginTop: "15px",
   },
 
   noteTitle: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "11px",
   },
 
   videoButton: {
     display: "inline-block",
-    color: "#F4C20D",
+    color: "#b88718",
     textDecoration: "none",
     fontWeight: "900",
     marginTop: "15px",
@@ -1414,7 +1414,7 @@ const styles = {
   footer: {
     padding: "18px 20px",
     borderTop:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
   },
 
   finishButton: {
@@ -1422,8 +1422,8 @@ const styles = {
     padding: "14px",
     border: "none",
     borderRadius: "10px",
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#b88718",
+    color: "#17212f",
     fontWeight: "900",
     cursor: "pointer",
   },
@@ -1433,43 +1433,43 @@ const styles = {
     padding: "14px",
     border: "none",
     borderRadius: "10px",
-    background: "#2A2A2A",
-    color: "#777777",
+    background: "#e4e7ec",
+    color: "#667085",
     fontWeight: "900",
     cursor: "not-allowed",
   },
 
   emptyCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "14px",
     padding: "25px",
     marginTop: "20px",
   },
 
   cardTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "22px",
   },
 
   disclaimer: {
-    background: "#0B0B0B",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "12px",
     padding: "18px",
     marginTop: "30px",
   },
 
   disclaimerTitle: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "10px",
     letterSpacing: "1px",
   },
 
   disclaimerText: {
-    color: "#888888",
+    color: "#667085",
     lineHeight: 1.5,
     fontSize: "12px",
     marginBottom: 0,

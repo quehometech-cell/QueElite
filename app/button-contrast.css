@@ -1,0 +1,38 @@
+/* Visible, high-contrast interactive controls across the site. */
+body :is(button,[role="button"]) {
+  background: #17212f !important;
+  color: #ffffff !important;
+  border: 1px solid #17212f !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+body :is(button,[role="button"]):hover:not(:disabled) {
+  background: #344054 !important;
+  color: #ffffff !important;
+  border-color: #344054 !important;
+}
+body :is(button,[role="button"]):disabled,
+body :is(button,[role="button"])[aria-disabled="true"] {
+  background: #e4e7ec !important;
+  color: #667085 !important;
+  border-color: #d0d5dd !important;
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+}
+/* Preserve the Get Cha Right gold treatment for branded primary actions. */
+body :is(button,a,[role="button"])[style*="#F4C20D"],
+body :is(button,a,[role="button"])[style*="#f4c20d"],
+body :is(button,a,[role="button"])[style*="rgb(244, 194, 13)"] {
+  background: #f4c20d !important;
+  color: #17212f !important;
+  border-color: #d5a900 !important;
+}
+body :is(button,a,[role="button"])[style*="#F4C20D"]:hover,
+body :is(button,a,[role="button"])[style*="#f4c20d"]:hover,
+body :is(button,a,[role="button"])[style*="rgb(244, 194, 13)"]:hover {
+  background: #e5b400 !important;
+  color: #17212f !important;
+}
+body :is(button,[role="button"]) svg { color: currentColor !important; }

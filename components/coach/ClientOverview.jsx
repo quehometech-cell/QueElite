@@ -496,7 +496,7 @@ const styles = {
   },
 
   email: {
-    color: "#777777",
+    color: "#C7C7C7",
     margin: 0,
   },
 
@@ -548,8 +548,8 @@ const styles = {
   },
 
   summaryLabel: {
-    color: "#777777",
-    fontSize: "9px",
+    color: "#BDBDBD",
+    fontSize: "10px",
     marginTop: "6px",
     fontWeight: "900",
   },
@@ -636,8 +636,8 @@ const styles = {
   },
 
   detailLabel: {
-    color: "#777777",
-    fontSize: "11px",
+    color: "#C7C7C7",
+    fontSize: "12px",
   },
 
   detailValue: {
@@ -647,7 +647,7 @@ const styles = {
   },
 
   mutedText: {
-    color: "#777777",
+    color: "#C7C7C7",
     lineHeight: 1.6,
   },
 
@@ -668,8 +668,9 @@ const styles = {
   },
 
   dateBadge: {
-    background: "#050505",
-    color: "#BDBDBD",
+    background: "#242424",
+    color: "#FFFFFF",
+    border: "1px solid #666666",
     borderRadius: "20px",
     padding: "8px 11px",
     fontSize: "10px",
@@ -697,8 +698,8 @@ const styles = {
   },
 
   scoreLabel: {
-    color: "#777777",
-    fontSize: "9px",
+    color: "#C7C7C7",
+    fontSize: "10px",
     marginTop: "4px",
   },
 

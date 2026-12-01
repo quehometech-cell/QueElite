@@ -1043,15 +1043,15 @@ export default function CoachPage() {
       </header>
 
       {coachUser?.id === "31f26f66-f9be-47a4-aed9-bb3013755f51" && <OwnerNotifications />}
-      {clients.length > 0 && <section aria-label="Needs review" className="gcr-review-queue" style={{background:"#fff",border:"1px solid #e4e7ec",borderRadius:16,padding:20,margin:"18px 0",boxShadow:"0 4px 18px rgba(16,24,40,.04)"}}>
+      {clients.length > 0 && <section aria-label="Needs review" className="gcr-review-queue" style={{background:"#111827",border:"1px solid #344054",borderRadius:16,padding:20,margin:"18px 0",boxShadow:"0 8px 24px rgba(0,0,0,.18)"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-          <div><p style={{margin:"0 0 5px",fontSize:11,fontWeight:800,letterSpacing:1.2,color:"#9b7410"}}>COACH WORKSPACE</p><h2 style={{margin:0,color:"#17212f",fontSize:22}}>Needs review</h2></div>
-          <span style={{background:"#fff6db",color:"#805d00",padding:"6px 10px",borderRadius:20,fontSize:12,fontWeight:800}}>{clients.filter(c=>c.needs_attention).length} pending</span>
+          <div><p style={{margin:"0 0 5px",fontSize:11,fontWeight:800,letterSpacing:1.2,color:"#F4C20D"}}>COACH WORKSPACE</p><h2 style={{margin:0,color:"#FFFFFF",fontSize:22}}>Needs review</h2></div>
+          <span style={{background:"#2b2615",color:"#F4C20D",padding:"6px 10px",borderRadius:20,fontSize:12,fontWeight:800}}>{clients.filter(c=>c.needs_attention).length} pending</span>
         </div>
-        <p style={{color:"#667085",margin:"8px 0 14px",fontSize:14,lineHeight:1.5}}>Only items that are waiting for your approval appear here. Routine activity and coaching reminders stay out of this queue.</p>
-        {clients.filter(c=>c.needs_attention).length===0 ? <p style={{color:"#667085",margin:"12px 0 0"}}>You're all caught up. No client requests or plans are waiting for review.</p> :
-        <div style={{display:"grid",gap:10,marginTop:14}}>{clients.filter(c=>c.needs_attention).map(c=><div key={c.id} style={{display:"flex",gap:12,justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",background:"#f8fafc",border:"1px solid #e4e7ec",padding:14,borderRadius:12}}>
-          <div><strong style={{color:"#17212f"}}>{c.full_name||c.email||"Client"}</strong><div style={{color:"#667085",fontSize:13,marginTop:4}}>{(c.attention_reasons||[]).join(" · ")}</div></div>
+        <p style={{color:"#BDBDBD",margin:"8px 0 14px",fontSize:14,lineHeight:1.5}}>Only items that are waiting for your approval appear here. Routine activity and coaching reminders stay out of this queue.</p>
+        {clients.filter(c=>c.needs_attention).length===0 ? <p style={{color:"#BDBDBD",margin:"12px 0 0"}}>You're all caught up. No client requests or plans are waiting for review.</p> :
+        <div style={{display:"grid",gap:10,marginTop:14}}>{clients.filter(c=>c.needs_attention).map(c=><div key={c.id} style={{display:"flex",gap:12,justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",background:"#17212f",border:"1px solid #344054",padding:14,borderRadius:12}}>
+          <div><strong style={{color:"#FFFFFF"}}>{c.full_name||c.email||"Client"}</strong><div style={{color:"#D0D5DD",fontSize:13,marginTop:4}}>{(c.attention_reasons||[]).join(" · ")}</div></div>
           <button type="button" onClick={()=>{setSelectedClientId(c.id);setActiveSection(getReviewSection(c));scrollToCoachContent();}} style={{background:"#c79a28",color:"#fff",border:0,padding:"11px 16px",borderRadius:9,cursor:"pointer",fontWeight:800,minHeight:44}}>Review plan →</button>
         </div>)}</div>}
       </section>}

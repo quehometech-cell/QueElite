@@ -552,7 +552,7 @@ const styles = {
 
   email: {
     display: "block",
-    color: "#777777",
+    color: "#BDBDBD",
     fontSize: "11px",
     marginTop: "3px",
     overflow: "hidden",
@@ -567,8 +567,8 @@ const styles = {
   },
 
   activeBadge: {
-    background: "#fff6df",
-    color: "#684b0b",
+    background: "#2b2615",
+    color: "#F4C20D",
     border: "1px solid #d9b45d",
     borderRadius: "20px",
     padding: "6px 9px",
@@ -609,8 +609,8 @@ const styles = {
   },
 
   statLabel: {
-    color: "#777777",
-    fontSize: "8px",
+    color: "#BDBDBD",
+    fontSize: "9px",
     fontWeight: "900",
   },
 
@@ -678,9 +678,9 @@ const styles = {
   onboardingAction: {
     minHeight: "44px",
     touchAction: "manipulation",
-    color: "#17633a",
-    background: "#effaf3",
-    border: "1px solid #b9e5c8",
+    color: "#b7f0c8",
+    background: "#172a20",
+    border: "1px solid #32734b",
     borderRadius: "8px",
     padding: "10px 13px",
     fontWeight: "900",

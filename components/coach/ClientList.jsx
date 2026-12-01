@@ -315,7 +315,7 @@ function ClientCard({
         )}
       </div>
       {onboardingMessage && <p role="status" style={{color:"#17633a",background:"#effaf3",border:"1px solid #b9e5c8",borderRadius:8,padding:10,fontSize:12,margin:"10px 0 0"}}>{onboardingMessage}</p>}
-      {onboardingError && <p role="alert" style={{color:"#8f2424",background:"#fff1f1",border:"1px solid #f2caca",borderRadius:8,padding:10,fontSize:12,margin:"10px 0 0"}}>{onboardingError}</p>}
+      {onboardingError && <p role="alert" style={{color:"#8f2424",background:"#17212f1f1",border:"1px solid #f2caca",borderRadius:8,padding:10,fontSize:12,margin:"10px 0 0"}}>{onboardingError}</p>}
       {removeError && <p role="alert" style={{color:"#ff9b91",fontSize:12,margin:"10px 0 0"}}>{removeError}</p>}
     </article>
   );
@@ -401,7 +401,7 @@ function formatDate(value) {
 
 const styles = {
   goldLabel: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontWeight: "900",
     letterSpacing: "1.5px",
     fontSize: "11px",
@@ -409,13 +409,13 @@ const styles = {
   },
 
   title: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "clamp(32px, 6vw, 52px)",
     margin: "8px 0 10px",
   },
 
   description: {
-    color: "#BDBDBD",
+    color: "#667085",
     lineHeight: 1.6,
     maxWidth: "800px",
     marginBottom: "25px",
@@ -430,8 +430,8 @@ const styles = {
   },
 
   summaryCard: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "13px",
     padding: "18px",
     display: "flex",
@@ -439,20 +439,20 @@ const styles = {
   },
 
   summaryValue: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "28px",
   },
 
   summaryLabel: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "9px",
     marginTop: "4px",
     fontWeight: "900",
   },
 
   controls: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "14px",
     padding: "15px",
     marginBottom: "20px",
@@ -461,9 +461,9 @@ const styles = {
   searchInput: {
     width: "100%",
     boxSizing: "border-box",
-    background: "#050505",
-    color: "#FFFFFF",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    color: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "9px",
     padding: "14px",
     outline: "none",
@@ -478,9 +478,9 @@ const styles = {
   },
 
   filterButton: {
-    background: "#050505",
-    color: "#BDBDBD",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    color: "#667085",
+    border: "1px solid #e4e7ec",
     borderRadius: "20px",
     padding: "8px 11px",
     cursor: "pointer",
@@ -489,9 +489,9 @@ const styles = {
   },
 
   filterActive: {
-    background: "#F4C20D",
-    color: "#050505",
-    border: "1px solid #F4C20D",
+    background: "#b88718",
+    color: "#17212f",
+    border: "1px solid #b88718",
     borderRadius: "20px",
     padding: "8px 11px",
     cursor: "pointer",
@@ -508,16 +508,16 @@ const styles = {
   clientCard: {
     width: "100%",
     boxSizing: "border-box",
-    background: "#111111",
-    color: "#FFFFFF",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    color: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "15px",
     padding: "20px",
     textAlign: "left",
   },
 
   clientCardSelected: {
-    border: "1px solid #F4C20D",
+    border: "1px solid #b88718",
   },
 
   clientTop: {
@@ -531,8 +531,8 @@ const styles = {
     height: "44px",
     minWidth: "44px",
     borderRadius: "50%",
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#b88718",
+    color: "#17212f",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -546,13 +546,13 @@ const styles = {
 
   clientName: {
     display: "block",
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "15px",
   },
 
   email: {
     display: "block",
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "11px",
     marginTop: "3px",
     overflow: "hidden",
@@ -568,7 +568,7 @@ const styles = {
 
   activeBadge: {
     background: "#2b2615",
-    color: "#F4C20D",
+    color: "#b88718",
     border: "1px solid #d9b45d",
     borderRadius: "20px",
     padding: "6px 9px",
@@ -580,9 +580,9 @@ const styles = {
 
   reviewBadgeButton: {
     appearance: "none",
-    background: "#F4C20D",
-    color: "#050505",
-    border: "1px solid #F4C20D",
+    background: "#b88718",
+    color: "#17212f",
+    border: "1px solid #b88718",
     borderRadius: "20px",
     padding: "7px 11px",
     minHeight: "36px",
@@ -601,7 +601,7 @@ const styles = {
   },
 
   clientStat: {
-    background: "#050505",
+    background: "#17212f",
     borderRadius: "8px",
     padding: "11px",
     display: "flex",
@@ -609,20 +609,20 @@ const styles = {
   },
 
   statLabel: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "9px",
     fontWeight: "900",
   },
 
   statText: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "11px",
     marginTop: "4px",
   },
 
   attentionBox: {
-    background: "#050505",
-    borderLeft: "3px solid #F4C20D",
+    background: "#17212f",
+    borderLeft: "3px solid #b88718",
     padding: "12px",
     marginTop: "14px",
     display: "flex",
@@ -631,12 +631,12 @@ const styles = {
   },
 
   attentionTitle: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "9px",
   },
 
   attentionText: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "10px",
     lineHeight: 1.5,
   },
@@ -652,9 +652,9 @@ const styles = {
   openClient: {
     minHeight: "44px",
     touchAction: "manipulation",
-    color: "#F4C20D",
+    color: "#b88718",
     background: "transparent",
-    border: "1px solid #F4C20D",
+    border: "1px solid #b88718",
     borderRadius: "8px",
     padding: "10px 13px",
     fontWeight: "900",
@@ -665,9 +665,9 @@ const styles = {
   reviewAction: {
     minHeight: "44px",
     touchAction: "manipulation",
-    color: "#080808",
-    background: "#F4C20D",
-    border: "1px solid #F4C20D",
+    color: "#17212f",
+    background: "#b88718",
+    border: "1px solid #b88718",
     borderRadius: "8px",
     padding: "10px 13px",
     fontWeight: "900",
@@ -702,19 +702,19 @@ const styles = {
   },
 
   emptyCard: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "14px",
     padding: "25px",
   },
 
   emptyTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     marginTop: 0,
   },
 
   bodyText: {
-    color: "#BDBDBD",
+    color: "#667085",
     lineHeight: 1.6,
   },
 };

@@ -1045,13 +1045,13 @@ export default function CoachPage() {
       {coachUser?.id === "31f26f66-f9be-47a4-aed9-bb3013755f51" && <OwnerNotifications />}
       {clients.length > 0 && <section aria-label="Needs review" className="gcr-review-queue" style={{background:"#111827",border:"1px solid #344054",borderRadius:16,padding:20,margin:"18px 0",boxShadow:"0 8px 24px rgba(0,0,0,.18)"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-          <div><p style={{margin:"0 0 5px",fontSize:11,fontWeight:800,letterSpacing:1.2,color:"#F4C20D"}}>COACH WORKSPACE</p><h2 style={{margin:0,color:"#FFFFFF",fontSize:22}}>Needs review</h2></div>
-          <span style={{background:"#2b2615",color:"#F4C20D",padding:"6px 10px",borderRadius:20,fontSize:12,fontWeight:800}}>{clients.filter(c=>c.needs_attention).length} pending</span>
+          <div><p style={{margin:"0 0 5px",fontSize:11,fontWeight:800,letterSpacing:1.2,color:"#f4c20d"}}>COACH WORKSPACE</p><h2 style={{margin:0,color:"#17212f",fontSize:22}}>Needs review</h2></div>
+          <span style={{background:"#2b2615",color:"#f4c20d",padding:"6px 10px",borderRadius:20,fontSize:12,fontWeight:800}}>{clients.filter(c=>c.needs_attention).length} pending</span>
         </div>
-        <p style={{color:"#BDBDBD",margin:"8px 0 14px",fontSize:14,lineHeight:1.5}}>Only items that are waiting for your approval appear here. Routine activity and coaching reminders stay out of this queue.</p>
-        {clients.filter(c=>c.needs_attention).length===0 ? <p style={{color:"#BDBDBD",margin:"12px 0 0"}}>You're all caught up. No client requests or plans are waiting for review.</p> :
+        <p style={{color:"#667085",margin:"8px 0 14px",fontSize:14,lineHeight:1.5}}>Only items that are waiting for your approval appear here. Routine activity and coaching reminders stay out of this queue.</p>
+        {clients.filter(c=>c.needs_attention).length===0 ? <p style={{color:"#667085",margin:"12px 0 0"}}>You're all caught up. No client requests or plans are waiting for review.</p> :
         <div style={{display:"grid",gap:10,marginTop:14}}>{clients.filter(c=>c.needs_attention).map(c=><div key={c.id} style={{display:"flex",gap:12,justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",background:"#17212f",border:"1px solid #344054",padding:14,borderRadius:12}}>
-          <div><strong style={{color:"#FFFFFF"}}>{c.full_name||c.email||"Client"}</strong><div style={{color:"#D0D5DD",fontSize:13,marginTop:4}}>{(c.attention_reasons||[]).join(" · ")}</div></div>
+          <div><strong style={{color:"#17212f"}}>{c.full_name||c.email||"Client"}</strong><div style={{color:"#D0D5DD",fontSize:13,marginTop:4}}>{(c.attention_reasons||[]).join(" · ")}</div></div>
           <button type="button" onClick={()=>{setSelectedClientId(c.id);setActiveSection(getReviewSection(c));scrollToCoachContent();}} style={{background:"#c79a28",color:"#fff",border:0,padding:"11px 16px",borderRadius:9,cursor:"pointer",fontWeight:800,minHeight:44}}>Review plan →</button>
         </div>)}</div>}
       </section>}
@@ -1089,7 +1089,7 @@ export default function CoachPage() {
 
         <section className="gcr-coach-content" style={styles.content}>
           <div style={{display:"flex",gap:"10px",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",marginBottom:"14px"}}>
-            <div style={{color:"#aaa",fontSize:"13px"}}>PLAN: <b style={{color:"#F4C20D"}}>{String(workspaceInfo?.subscription_tier || "owner").toUpperCase()}</b> · {clients.length}/{workspaceInfo?.client_limit || "∞"} ACTIVE CLIENTS</div>
+            <div style={{color:"#aaa",fontSize:"13px"}}>PLAN: <b style={{color:"#f4c20d"}}>{String(workspaceInfo?.subscription_tier || "owner").toUpperCase()}</b> · {clients.length}/{workspaceInfo?.client_limit || "∞"} ACTIVE CLIENTS</div>
             {workspaceInfo?.stripe_customer_id && <button type="button" style={styles.outlineButton} onClick={async()=>{const {data:{session}}=await supabase.auth.getSession();const r=await fetch("/api/coach-billing-portal",{method:"POST",headers:{Authorization:"Bearer "+(session?.access_token||"")}});const x=await r.json();if(x.url)window.location.href=x.url;}}>MANAGE BILLING</button>}
           </div>
           {workspaceInfo?.subscription_tier === "owner" && <a href="/coach/workouts" style={{ ...styles.outlineButton, display: "inline-block", marginBottom: 16 }}>ADD / EDIT WORKOUTS →</a>}
@@ -1146,7 +1146,7 @@ export default function CoachPage() {
               <button
                 type="button"
                 onClick={() => setActiveSection("messages")}
-                style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,width:"100%",margin:"14px 0",padding:"16px 20px",background:activeSection==="messages"?"#f4c20d":"#191919",color:activeSection==="messages"?"#141414":"#f4c20d",border:"2px solid #f4c20d",borderRadius:12,fontWeight:800,fontSize:16,cursor:"pointer",textAlign:"left"}}
+                style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,width:"100%",margin:"14px 0",padding:"16px 20px",background:activeSection==="messages"?"#f4c20d":"#ffffff",color:activeSection==="messages"?"#141414":"#f4c20d",border:"2px solid #f4c20d",borderRadius:12,fontWeight:800,fontSize:16,cursor:"pointer",textAlign:"left"}}
                 aria-label={`Open private chat with ${selectedClient.full_name || "client"}`}
               >
                 <span>💬 Private chat with {selectedClient.full_name || "client"}</span>
@@ -1360,12 +1360,12 @@ function getStartOfWeekISO() {
 const styles = {
   page: {
     minHeight: "100vh",
-    background: "#050505",
-    color: "#FFFFFF",
+    background: "#f5f7fa",
+    color: "#17212f",
   },
 
   header: {
-    borderBottom: "1px solid #2A2A2A",
+    borderBottom: "1px solid #e4e7ec",
     padding: "20px clamp(16px, 4vw, 45px)",
     display: "flex",
     justifyContent: "space-between",
@@ -1376,7 +1376,7 @@ const styles = {
   },
 
   brand: {
-    color: "#F4C20D",
+    color: "#f4c20d",
     fontSize: "10px",
     fontWeight: "900",
     letterSpacing: "1.5px",
@@ -1389,7 +1389,7 @@ const styles = {
   },
 
   coachName: {
-    color: "#777777",
+    color: "#667085",
     fontSize: "11px",
     margin: 0,
   },
@@ -1402,8 +1402,8 @@ const styles = {
 
   outlineButton: {
     background: "transparent",
-    color: "#F4C20D",
-    border: "1px solid #F4C20D",
+    color: "#f4c20d",
+    border: "1px solid #f4c20d",
     borderRadius: "8px",
     padding: "10px 13px",
     fontWeight: "900",
@@ -1412,9 +1412,9 @@ const styles = {
   },
 
   logoutButton: {
-    background: "#111111",
-    color: "#FFFFFF",
-    border: "1px solid #2A2A2A",
+    background: "#ffffff",
+    color: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "8px",
     padding: "10px 13px",
     fontWeight: "900",
@@ -1430,7 +1430,7 @@ const styles = {
   },
 
   sidebar: {
-    borderRight: "1px solid #2A2A2A",
+    borderRight: "1px solid #e4e7ec",
     background: "#080808",
     padding: "18px",
     overflowY: "auto",
@@ -1451,7 +1451,7 @@ const styles = {
   },
 
   goldLabel: {
-    color: "#F4C20D",
+    color: "#f4c20d",
     fontSize: "9px",
     fontWeight: "900",
     letterSpacing: "1.2px",
@@ -1459,20 +1459,20 @@ const styles = {
   },
 
   clientName: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "28px",
     margin: "5px 0 2px",
   },
 
   clientEmail: {
-    color: "#777777",
+    color: "#667085",
     fontSize: "11px",
     margin: 0,
   },
 
   activeBadge: {
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#f4c20d",
+    color: "#f5f7fa",
     borderRadius: "20px",
     padding: "7px 10px",
     fontSize: "8px",
@@ -1480,9 +1480,9 @@ const styles = {
   },
 
   inactiveBadge: {
-    background: "#111111",
-    color: "#777777",
-    border: "1px solid #2A2A2A",
+    background: "#ffffff",
+    color: "#667085",
+    border: "1px solid #e4e7ec",
     borderRadius: "20px",
     padding: "7px 10px",
     fontSize: "8px",
@@ -1494,14 +1494,14 @@ const styles = {
     gap: "7px",
     flexWrap: "wrap",
     marginBottom: "20px",
-    borderBottom: "1px solid #2A2A2A",
+    borderBottom: "1px solid #e4e7ec",
     paddingBottom: "12px",
   },
 
   navButton: {
-    background: "#111111",
-    color: "#BDBDBD",
-    border: "1px solid #2A2A2A",
+    background: "#ffffff",
+    color: "#667085",
+    border: "1px solid #e4e7ec",
     borderRadius: "8px",
     padding: "9px 12px",
     fontSize: "9px",
@@ -1510,9 +1510,9 @@ const styles = {
   },
 
   navButtonActive: {
-    background: "#F4C20D",
-    color: "#050505",
-    border: "1px solid #F4C20D",
+    background: "#f4c20d",
+    color: "#f5f7fa",
+    border: "1px solid #f4c20d",
   },
 
   panel: {
@@ -1521,8 +1521,8 @@ const styles = {
 
   loadingPage: {
     minHeight: "100vh",
-    background: "#050505",
-    color: "#FFFFFF",
+    background: "#f5f7fa",
+    color: "#17212f",
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
@@ -1533,7 +1533,7 @@ const styles = {
 
   clientLoading: {
     minHeight: "300px",
-    color: "#BDBDBD",
+    color: "#667085",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
@@ -1544,19 +1544,19 @@ const styles = {
     width: "25px",
     height: "25px",
     borderRadius: "50%",
-    border: "3px solid #2A2A2A",
-    borderTopColor: "#F4C20D",
+    border: "3px solid #e4e7ec",
+    borderTopColor: "#f4c20d",
   },
 
   loadingText: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "12px",
   },
 
   errorCard: {
     width: "min(500px, 100%)",
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#ffffff",
+    border: "1px solid #e4e7ec",
     borderRadius: "15px",
     padding: "25px",
   },
@@ -1566,8 +1566,8 @@ const styles = {
   },
 
   goldButton: {
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#f4c20d",
+    color: "#f5f7fa",
     border: "none",
     borderRadius: "8px",
     padding: "12px 15px",
@@ -1576,19 +1576,19 @@ const styles = {
   },
 
   emptyCard: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#ffffff",
+    border: "1px solid #e4e7ec",
     borderRadius: "15px",
     padding: "25px",
   },
 
   emptyTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     margin: "7px 0",
   },
 
   bodyText: {
-    color: "#BDBDBD",
+    color: "#667085",
     lineHeight: 1.6,
     fontSize: "12px",
   },

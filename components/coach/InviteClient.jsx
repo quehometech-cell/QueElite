@@ -60,14 +60,14 @@ export default function InviteClient({ onCreated }) {
 }
 
 const s = {
-  card: { background: "#ffffff", border: "1px solid #e4e7ec", borderRadius: 16, padding: 20, marginBottom: 20, boxShadow: "0 4px 16px rgba(16,24,40,.05)" },
-  h: { margin: "0 0 8px", color: "#17212f", fontSize: 17, fontWeight: 800 },
-  p: { color: "#667085", lineHeight: 1.55, margin: "0 0 16px" },
+  card: { background: "#111111", border: "1px solid #343434", borderRadius: 16, padding: 20, marginBottom: 20, boxShadow: "0 8px 24px rgba(0,0,0,.16)" },
+  h: { margin: "0 0 8px", color: "#FFFFFF", fontSize: 17, fontWeight: 800 },
+  p: { color: "#BDBDBD", lineHeight: 1.55, margin: "0 0 16px" },
   form: { display: "grid", gap: 10 },
   row: { display: "flex", gap: 10, flexWrap: "wrap" },
-  input: { boxSizing: "border-box", flex: "1 1 220px", minWidth: 0, background: "#fff", border: "1px solid #d0d5dd", borderRadius: 10, padding: "13px 14px", color: "#17212f", fontSize: 15 },
+  input: { boxSizing: "border-box", flex: "1 1 220px", minWidth: 0, background: "#050505", border: "1px solid #444444", borderRadius: 10, padding: "13px 14px", color: "#FFFFFF", fontSize: 15 },
   btn: { background: "#f4c20d", color: "#17212f", border: "1px solid #d6a900", borderRadius: 10, padding: "13px 18px", fontWeight: 800, cursor: "pointer", flex: "0 0 auto" },
-  note: { color: "#667085", fontSize: 13, lineHeight: 1.45, margin: "2px 0 0" },
+  note: { color: "#A3A3A3", fontSize: 13, lineHeight: 1.45, margin: "2px 0 0" },
   errorBox: { marginTop: 14, display: "grid", gap: 5, color: "#8f2424", background: "#fff1f1", border: "1px solid #f2caca", borderRadius: 10, padding: 13 },
   successBox: { marginTop: 14, display: "grid", gap: 5, color: "#17633a", background: "#effaf3", border: "1px solid #b9e5c8", borderRadius: 10, padding: 13 },
 };

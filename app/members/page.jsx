@@ -1222,7 +1222,7 @@ export default function MembersPage() {
 
   return (
     <main className="gcr-member" style={styles.page}>
-      {sectionWarnings.length > 0 && <p role="status" style={{padding:16,color:"#F4C20D"}}>Your training is available. Temporarily unable to load: {sectionWarnings.join(", ")}. Please refresh to retry those sections.</p>}
+      {sectionWarnings.length > 0 && <p role="status" style={{padding:16,color:"#f4c20d"}}>Your training is available. Temporarily unable to load: {sectionWarnings.join(", ")}. Please refresh to retry those sections.</p>}
       <style jsx global>{`
         * {
           box-sizing: border-box;
@@ -1282,7 +1282,7 @@ export default function MembersPage() {
             width: 100% !important;
             min-width: 0 !important;
             border-right: none !important;
-            border-bottom: 1px solid #2A2A2A !important;
+            border-bottom: 1px solid #e4e7ec !important;
             padding: 12px !important;
           }
 
@@ -1839,14 +1839,14 @@ function getLocalWeekStartString() {
 const styles = {
   page: {
     minHeight: "100vh",
-    background: "#050505",
-    color: "#FFFFFF",
+    background: "#f5f7fa",
+    color: "#17212f",
   },
 
   loadingPage: {
     minHeight: "100vh",
-    background: "#050505",
-    color: "#FFFFFF",
+    background: "#f5f7fa",
+    color: "#17212f",
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
@@ -1859,8 +1859,8 @@ const styles = {
     width: "70px",
     height: "70px",
     borderRadius: "16px",
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#f4c20d",
+    color: "#f5f7fa",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
@@ -1875,13 +1875,13 @@ const styles = {
   },
 
   loadingText: {
-    color: "#BDBDBD",
+    color: "#667085",
   },
 
   retryButton: {
     marginTop: "15px",
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#f4c20d",
+    color: "#f5f7fa",
     border: "none",
     borderRadius: "9px",
     padding: "14px 20px",
@@ -1892,8 +1892,8 @@ const styles = {
   header: {
     minHeight: "72px",
     borderBottom:
-      "1px solid #2A2A2A",
-    background: "#0B0B0B",
+      "1px solid #e4e7ec",
+    background: "#ffffff",
     display: "flex",
     alignItems: "center",
     justifyContent:
@@ -1921,8 +1921,8 @@ const styles = {
     width: "42px",
     height: "42px",
     borderRadius: "10px",
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#f4c20d",
+    color: "#f5f7fa",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -1931,14 +1931,14 @@ const styles = {
   },
 
   brand: {
-    color: "#FFFFFF",
+    color: "#17212f",
     display: "block",
     fontSize: "14px",
     letterSpacing: "1px",
   },
 
   brandSub: {
-    color: "#777777",
+    color: "#667085",
     display: "block",
     fontSize: "9px",
     marginTop: "2px",
@@ -1953,8 +1953,8 @@ const styles = {
   },
 
   bookButton: {
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#f4c20d",
+    color: "#f5f7fa",
     textDecoration: "none",
     borderRadius: "8px",
     padding: "10px 13px",
@@ -1963,8 +1963,8 @@ const styles = {
   },
 
   coachButton: {
-    background: "#FFFFFF",
-    color: "#050505",
+    background: "#17212f",
+    color: "#f5f7fa",
     border: "none",
     borderRadius: "8px",
     padding: "10px 13px",
@@ -1975,9 +1975,9 @@ const styles = {
 
   logoutButton: {
     background: "transparent",
-    color: "#BDBDBD",
+    color: "#667085",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "8px",
     padding: "10px 13px",
     fontSize: "10px",
@@ -1996,8 +1996,8 @@ const styles = {
     width: "245px",
     minWidth: "245px",
     borderRight:
-      "1px solid #2A2A2A",
-    background: "#0B0B0B",
+      "1px solid #e4e7ec",
+    background: "#ffffff",
     padding: "22px 14px",
     display: "flex",
     flexDirection: "column",
@@ -2016,8 +2016,8 @@ const styles = {
     height: "42px",
     minWidth: "42px",
     borderRadius: "50%",
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#f4c20d",
+    color: "#f5f7fa",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
@@ -2026,13 +2026,13 @@ const styles = {
   },
 
   memberName: {
-    color: "#FFFFFF",
+    color: "#17212f",
     display: "block",
     fontSize: "13px",
   },
 
   memberStatus: {
-    color: "#F4C20D",
+    color: "#f4c20d",
     display: "block",
     fontSize: "8px",
     fontWeight: "900",
@@ -2049,7 +2049,7 @@ const styles = {
     position: "relative",
     width: "100%",
     background: "transparent",
-    color: "#999999",
+    color: "#667085",
     border: "none",
     borderRadius: "8px",
     padding:
@@ -2061,8 +2061,8 @@ const styles = {
   },
 
   navButtonActive: {
-    background: "#151515",
-    color: "#FFFFFF",
+    background: "#ffffff",
+    color: "#17212f",
   },
 
   navIndicator: {
@@ -2078,27 +2078,27 @@ const styles = {
   },
 
   navIndicatorActive: {
-    background: "#F4C20D",
+    background: "#f4c20d",
   },
 
   sidebarBottom: {
     marginTop: "auto",
     borderTop:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     padding:
       "18px 8px 0",
   },
 
   sidebarText: {
-    color: "#777777",
+    color: "#667085",
     fontSize: "11px",
   },
 
   sidebarBookButton: {
     display: "block",
     textAlign: "center",
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#f4c20d",
+    color: "#f5f7fa",
     borderRadius: "8px",
     padding: "11px",
     textDecoration: "none",

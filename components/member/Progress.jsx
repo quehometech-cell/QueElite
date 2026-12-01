@@ -517,7 +517,7 @@ function formatDate(value) {
 
 const styles = {
   goldLabel: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontWeight: "900",
     letterSpacing: "1.5px",
     fontSize: "11px",
@@ -525,13 +525,13 @@ const styles = {
   },
 
   title: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "clamp(32px, 6vw, 52px)",
     margin: "8px 0 10px",
   },
 
   description: {
-    color: "#BDBDBD",
+    color: "#667085",
     lineHeight: 1.6,
     maxWidth: "800px",
     marginBottom: "25px",
@@ -546,8 +546,8 @@ const styles = {
   },
 
   summaryCard: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "14px",
     padding: "20px",
     display: "flex",
@@ -555,26 +555,26 @@ const styles = {
   },
 
   summaryValue: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "28px",
   },
 
   summaryLabel: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "10px",
     marginTop: "5px",
     fontWeight: "800",
   },
 
   formCard: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "16px",
     padding: "25px",
   },
 
   cardTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "23px",
     margin: "7px 0 20px",
   },
@@ -587,7 +587,7 @@ const styles = {
   },
 
   label: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "10px",
     fontWeight: "900",
     letterSpacing: "1px",
@@ -600,8 +600,8 @@ const styles = {
   inputWrap: {
     display: "flex",
     alignItems: "center",
-    background: "#050505",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "9px",
     overflow: "hidden",
   },
@@ -609,7 +609,7 @@ const styles = {
   input: {
     width: "100%",
     background: "transparent",
-    color: "#FFFFFF",
+    color: "#17212f",
     border: "none",
     outline: "none",
     padding: "14px",
@@ -617,7 +617,7 @@ const styles = {
   },
 
   unit: {
-    color: "#F4C20D",
+    color: "#b88718",
     padding: "0 13px",
     fontWeight: "900",
   },
@@ -625,9 +625,9 @@ const styles = {
   textarea: {
     width: "100%",
     boxSizing: "border-box",
-    background: "#050505",
-    color: "#FFFFFF",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    color: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "9px",
     padding: "14px",
     resize: "vertical",
@@ -636,8 +636,8 @@ const styles = {
 
   goldButton: {
     width: "100%",
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#b88718",
+    color: "#17212f",
     border: "none",
     borderRadius: "9px",
     padding: "15px",
@@ -647,8 +647,8 @@ const styles = {
 
   disabledButton: {
     width: "100%",
-    background: "#2A2A2A",
-    color: "#777777",
+    background: "#e4e7ec",
+    color: "#667085",
     border: "none",
     borderRadius: "9px",
     padding: "15px",
@@ -656,8 +656,8 @@ const styles = {
   },
 
   message: {
-    color: "#FFFFFF",
-    border: "1px solid #F4C20D",
+    color: "#17212f",
+    border: "1px solid #b88718",
     borderRadius: "9px",
     padding: "12px",
     marginTop: "15px",
@@ -668,7 +668,7 @@ const styles = {
   },
 
   historyTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "27px",
     margin: "7px 0 20px",
   },
@@ -680,8 +680,8 @@ const styles = {
   },
 
   entryCard: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "14px",
     padding: "22px",
   },
@@ -692,7 +692,7 @@ const styles = {
   },
 
   entryDate: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "18px",
     margin: "5px 0 15px",
   },
@@ -705,7 +705,7 @@ const styles = {
   },
 
   measurement: {
-    background: "#050505",
+    background: "#17212f",
     borderRadius: "9px",
     padding: "12px",
     display: "flex",
@@ -713,35 +713,35 @@ const styles = {
   },
 
   measurementValue: {
-    color: "#F4C20D",
+    color: "#b88718",
   },
 
   measurementLabel: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "9px",
     marginTop: "4px",
   },
 
   notesBox: {
     marginTop: "15px",
-    borderLeft: "3px solid #F4C20D",
+    borderLeft: "3px solid #b88718",
     paddingLeft: "13px",
   },
 
   notesTitle: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "10px",
   },
 
   bodyText: {
-    color: "#BDBDBD",
+    color: "#667085",
     lineHeight: 1.6,
   },
 
   emptyCard: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
-    color: "#BDBDBD",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
+    color: "#667085",
     borderRadius: "14px",
     padding: "25px",
   },

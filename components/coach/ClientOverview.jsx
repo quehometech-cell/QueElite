@@ -591,11 +591,14 @@ const styles = {
     background: "#050505",
     color: "#F4C20D",
     border: "1px solid #F4C20D",
-    borderRadius: "8px",
-    padding: "11px",
+    borderRadius: "10px",
+    padding: "12px 14px",
+    minHeight: "44px",
     cursor: "pointer",
     fontWeight: "900",
-    fontSize: "10px",
+    fontSize: "12px",
+    letterSpacing: ".25px",
+    lineHeight: 1.25,
   },
 
   detailsGrid: {

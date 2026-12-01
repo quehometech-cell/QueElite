@@ -36,3 +36,18 @@ body :is(button,a,[role="button"])[style*="rgb(244, 194, 13)"]:hover {
   color: #17212f !important;
 }
 body :is(button,[role="button"]) svg { color: currentColor !important; }
+
+/* Ensure nested labels/icons inside controls inherit the high-contrast button color.
+   Some legacy buttons set their text color on child spans, which can otherwise
+   remain dark even after the button itself changes to navy. */
+body :is(button,[role="button"]) :is(span,strong,b,small,svg,i) {
+  color: inherit !important;
+  fill: currentColor !important;
+}
+body :is(button,[role="button"]):not([style*="#F4C20D"]):not([style*="#f4c20d"]):not([style*="rgb(244, 194, 13)"]) {
+  background: #17212f !important;
+  color: #ffffff !important;
+}
+body :is(button,[role="button"]):not([style*="#F4C20D"]):not([style*="#f4c20d"]):not([style*="rgb(244, 194, 13)"]) :is(span,strong,b,small,svg,i) {
+  color: #ffffff !important;
+}

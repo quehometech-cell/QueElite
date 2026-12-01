@@ -474,7 +474,7 @@ function formatDate(value) {
 
 const styles = {
   goldLabel: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontWeight: "900",
     letterSpacing: "1.5px",
     fontSize: "11px",
@@ -490,13 +490,13 @@ const styles = {
   },
 
   title: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "clamp(32px, 6vw, 52px)",
     margin: "8px 0 3px",
   },
 
   email: {
-    color: "#C7C7C7",
+    color: "#667085",
     margin: 0,
   },
 
@@ -507,8 +507,8 @@ const styles = {
   },
 
   activeBadge: {
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#b88718",
+    color: "#17212f",
     borderRadius: "20px",
     padding: "8px 11px",
     fontSize: "9px",
@@ -516,9 +516,9 @@ const styles = {
   },
 
   roleBadge: {
-    background: "#111111",
-    color: "#FFFFFF",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    color: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "20px",
     padding: "8px 11px",
     fontSize: "9px",
@@ -534,8 +534,8 @@ const styles = {
   },
 
   summaryCard: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "13px",
     padding: "18px",
     display: "flex",
@@ -543,12 +543,12 @@ const styles = {
   },
 
   summaryValue: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "18px",
   },
 
   summaryLabel: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "10px",
     marginTop: "6px",
     fontWeight: "900",
@@ -562,8 +562,8 @@ const styles = {
   },
 
   actionCard: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "15px",
     padding: "20px",
     display: "flex",
@@ -571,26 +571,26 @@ const styles = {
   },
 
   actionTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     margin: "0 0 8px",
   },
 
   actionStatus: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "12px",
   },
 
   bodyText: {
-    color: "#BDBDBD",
+    color: "#667085",
     lineHeight: 1.6,
     whiteSpace: "pre-line",
   },
 
   actionButton: {
     marginTop: "auto",
-    background: "#050505",
-    color: "#F4C20D",
-    border: "1px solid #F4C20D",
+    background: "#17212f",
+    color: "#b88718",
+    border: "1px solid #b88718",
     borderRadius: "10px",
     padding: "12px 14px",
     minHeight: "44px",
@@ -610,14 +610,14 @@ const styles = {
   },
 
   detailsCard: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "15px",
     padding: "22px",
   },
 
   cardTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     margin: "7px 0 18px",
     fontSize: "22px",
   },
@@ -632,28 +632,28 @@ const styles = {
     justifyContent: "space-between",
     gap: "20px",
     padding: "11px 0",
-    borderBottom: "1px solid #2A2A2A",
+    borderBottom: "1px solid #e4e7ec",
   },
 
   detailLabel: {
-    color: "#C7C7C7",
+    color: "#667085",
     fontSize: "12px",
   },
 
   detailValue: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "11px",
     textAlign: "right",
   },
 
   mutedText: {
-    color: "#C7C7C7",
+    color: "#667085",
     lineHeight: 1.6,
   },
 
   checkInCard: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "15px",
     padding: "22px",
     marginTop: "25px",
@@ -668,9 +668,9 @@ const styles = {
   },
 
   dateBadge: {
-    background: "#242424",
-    color: "#FFFFFF",
-    border: "1px solid #666666",
+    background: "#f8fafc",
+    color: "#17212f",
+    border: "1px solid #98a2b3",
     borderRadius: "20px",
     padding: "8px 11px",
     fontSize: "10px",
@@ -685,7 +685,7 @@ const styles = {
   },
 
   scoreCard: {
-    background: "#050505",
+    background: "#17212f",
     borderRadius: "9px",
     padding: "12px",
     display: "flex",
@@ -693,55 +693,55 @@ const styles = {
   },
 
   scoreValue: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "18px",
   },
 
   scoreLabel: {
-    color: "#C7C7C7",
+    color: "#667085",
     fontSize: "10px",
     marginTop: "4px",
   },
 
   textSection: {
-    borderTop: "1px solid #2A2A2A",
+    borderTop: "1px solid #e4e7ec",
     paddingTop: "15px",
     marginTop: "15px",
   },
 
   highlightSection: {
-    background: "#050505",
-    borderLeft: "3px solid #F4C20D",
+    background: "#17212f",
+    borderLeft: "3px solid #b88718",
     padding: "15px",
     marginTop: "15px",
   },
 
   sectionTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "10px",
   },
 
   goldText: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "10px",
   },
 
   responseBox: {
-    background: "#050505",
-    borderLeft: "3px solid #F4C20D",
+    background: "#17212f",
+    borderLeft: "3px solid #b88718",
     padding: "15px",
     marginTop: "20px",
   },
 
   responseTitle: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "10px",
   },
 
   goldButton: {
     width: "100%",
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#b88718",
+    color: "#17212f",
     border: "none",
     borderRadius: "8px",
     padding: "13px",
@@ -751,9 +751,9 @@ const styles = {
   },
 
   emptyCard: {
-    background: "#111111",
-    color: "#BDBDBD",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    color: "#667085",
+    border: "1px solid #e4e7ec",
     borderRadius: "14px",
     padding: "25px",
   },

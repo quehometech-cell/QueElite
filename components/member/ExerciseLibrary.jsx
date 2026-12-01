@@ -73,21 +73,21 @@ export default function ExerciseLibrary({ exercises = [] }) {
     },
 
     header: {
-      background: "#111111",
-      border: "1px solid #2A2A2A",
+      background: "#17212f",
+      border: "1px solid #e4e7ec",
       borderRadius: "16px",
       padding: "22px",
     },
 
     title: {
       margin: 0,
-      color: "#FFFFFF",
+      color: "#17212f",
       fontSize: "24px",
       fontWeight: "800",
     },
 
     subtitle: {
-      color: "#BDBDBD",
+      color: "#667085",
       marginTop: "6px",
       lineHeight: "1.5",
     },
@@ -105,9 +105,9 @@ export default function ExerciseLibrary({ exercises = [] }) {
       boxSizing: "border-box",
       padding: "13px",
       borderRadius: "10px",
-      border: "1px solid #2A2A2A",
-      background: "#050505",
-      color: "#FFFFFF",
+      border: "1px solid #e4e7ec",
+      background: "#17212f",
+      color: "#17212f",
       outline: "none",
       fontSize: "14px",
     },
@@ -116,15 +116,15 @@ export default function ExerciseLibrary({ exercises = [] }) {
       width: "100%",
       padding: "13px",
       borderRadius: "10px",
-      border: "1px solid #2A2A2A",
-      background: "#050505",
-      color: "#FFFFFF",
+      border: "1px solid #e4e7ec",
+      background: "#17212f",
+      color: "#17212f",
       outline: "none",
       fontSize: "14px",
     },
 
     count: {
-      color: "#F4C20D",
+      color: "#b88718",
       fontSize: "13px",
       fontWeight: "800",
       marginTop: "16px",
@@ -138,8 +138,8 @@ export default function ExerciseLibrary({ exercises = [] }) {
     },
 
     card: {
-      background: "#111111",
-      border: "1px solid #2A2A2A",
+      background: "#17212f",
+      border: "1px solid #e4e7ec",
       borderRadius: "16px",
       padding: "20px",
       display: "flex",
@@ -155,16 +155,16 @@ export default function ExerciseLibrary({ exercises = [] }) {
     },
 
     name: {
-      color: "#FFFFFF",
+      color: "#17212f",
       fontSize: "19px",
       fontWeight: "800",
       lineHeight: "1.3",
     },
 
     difficulty: {
-      color: "#F4C20D",
-      background: "#050505",
-      border: "1px solid #2A2A2A",
+      color: "#b88718",
+      background: "#17212f",
+      border: "1px solid #e4e7ec",
       borderRadius: "999px",
       padding: "6px 10px",
       fontSize: "11px",
@@ -180,16 +180,16 @@ export default function ExerciseLibrary({ exercises = [] }) {
     },
 
     detail: {
-      background: "#050505",
-      border: "1px solid #2A2A2A",
+      background: "#17212f",
+      border: "1px solid #e4e7ec",
       borderRadius: "8px",
       padding: "6px 9px",
-      color: "#BDBDBD",
+      color: "#667085",
       fontSize: "12px",
     },
 
     instructions: {
-      color: "#BDBDBD",
+      color: "#667085",
       fontSize: "14px",
       lineHeight: "1.6",
       marginTop: "16px",
@@ -203,8 +203,8 @@ export default function ExerciseLibrary({ exercises = [] }) {
       marginTop: "18px",
       padding: "12px 16px",
       borderRadius: "10px",
-      background: "#F4C20D",
-      color: "#050505",
+      background: "#b88718",
+      color: "#17212f",
       fontWeight: "900",
       textAlign: "center",
       textDecoration: "none",
@@ -214,19 +214,19 @@ export default function ExerciseLibrary({ exercises = [] }) {
       marginTop: "18px",
       padding: "11px",
       borderRadius: "10px",
-      background: "#050505",
-      border: "1px solid #2A2A2A",
-      color: "#777777",
+      background: "#17212f",
+      border: "1px solid #e4e7ec",
+      color: "#667085",
       fontSize: "12px",
       textAlign: "center",
     },
 
     empty: {
-      background: "#111111",
-      border: "1px solid #2A2A2A",
+      background: "#17212f",
+      border: "1px solid #e4e7ec",
       borderRadius: "16px",
       padding: "30px",
-      color: "#BDBDBD",
+      color: "#667085",
       textAlign: "center",
     },
   };

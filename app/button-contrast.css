@@ -51,3 +51,29 @@ body :is(button,[role="button"]):not([style*="#F4C20D"]):not([style*="#f4c20d"])
 body :is(button,[role="button"]):not([style*="#F4C20D"]):not([style*="#f4c20d"]):not([style*="rgb(244, 194, 13)"]) :is(span,strong,b,small,svg,i) {
   color: #ffffff !important;
 }
+
+/* Coach portal: keep pending states, coach labels, and dates readable on dark cards. */
+.gcr-coach [data-status="pending"],
+.gcr-coach [data-state="pending"],
+.gcr-coach [aria-label*="pending" i] {
+  color: #F4C20D !important;
+  background-color: #2b2615 !important;
+  border-color: #8a6b12 !important;
+}
+.gcr-coach input[type="date"],
+.gcr-coach input[type="datetime-local"],
+.gcr-coach input[type="time"] {
+  color: #ffffff !important;
+  color-scheme: dark;
+  background: #050505 !important;
+  border: 1px solid #666666 !important;
+}
+.gcr-coach input[type="date"]::-webkit-calendar-picker-indicator,
+.gcr-coach input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: .9;
+}
+.gcr-coach [class*="date"],
+.gcr-coach [class*="Date"] {
+  text-decoration-color: #BDBDBD;
+}

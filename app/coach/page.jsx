@@ -970,10 +970,38 @@ export default function CoachPage() {
   return (
     <main className="gcr-coach" style={styles.page}>
       <style>{`
-        @media (max-width: 820px) {
-          .gcr-coach .gcr-coach-header { align-items: stretch !important; }
+        .gcr-coach { width: 100%; overflow-x: clip; }
+        .gcr-coach-shell { grid-template-columns: minmax(250px, 290px) minmax(0, 1fr) !important; align-items: start; }
+        .gcr-coach-sidebar { position: sticky; top: 12px; max-height: calc(100vh - 24px); }
+        .gcr-coach-content { min-width: 0; max-width: 100%; }
+        .gcr-coach-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+        .gcr-coach-nav button { min-height: 42px !important; padding: 10px 14px !important; font-size: 12px !important; }
+        .gcr-coach button { transition: background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s ease; }
+        .gcr-coach button:focus-visible, .gcr-review-queue button:focus-visible { outline: 3px solid #f4c20d !important; outline-offset: 3px; }
+        .gcr-coach button:hover:not(:disabled) { filter: brightness(1.08); }
+        .gcr-coach button:disabled { opacity: .55; cursor: not-allowed !important; }
+        .gcr-review-queue { margin: 18px clamp(12px, 3vw, 36px) !important; }
+        .gcr-review-queue button { background: #17212f !important; color: #fff !important; border: 1px solid #17212f !important; min-height: 44px; }
+        .gcr-coach input, .gcr-coach select, .gcr-coach textarea { max-width: 100%; }
+        .gcr-coach-content > * { min-width: 0; }
+        @media (max-width: 980px) {
+          .gcr-coach-shell { grid-template-columns: minmax(0, 1fr) !important; }
+          .gcr-coach-sidebar { position: static; max-height: none; border-right: 0 !important; border-bottom: 1px solid #2a2a2a; }
+          .gcr-coach-content { padding: 22px !important; }
+        }
+        @media (max-width: 640px) {
+          .gcr-coach .gcr-coach-header { align-items: stretch !important; padding: 18px 16px !important; }
+          .gcr-coach .gcr-coach-header h1 { font-size: 24px !important; }
           .gcr-coach .gcr-coach-actions { width: 100% !important; }
-          .gcr-coach .gcr-coach-actions button { flex: 1 1 150px; min-height: 44px; }
+          .gcr-coach .gcr-coach-actions button { flex: 1 1 130px; min-height: 44px; font-size: 11px !important; }
+          .gcr-coach-content { padding: 16px !important; }
+          .gcr-coach-nav { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .gcr-coach-nav button { width: 100%; min-width: 0; }
+          .gcr-review-queue { margin: 12px !important; padding: 16px !important; }
+          .gcr-coach [aria-label="Open private chat"] { font-size: 13px !important; padding: 13px !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .gcr-coach button { transition: none !important; }
         }
       `}</style>
       <header className="gcr-coach-header" style={styles.header}>

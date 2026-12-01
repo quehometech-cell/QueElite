@@ -1466,8 +1466,8 @@ function DayStatus({
       style={{
         ...styles.dayCard,
         border: today
-          ? "1px solid #F4C20D"
-          : "1px solid #2A2A2A",
+          ? "1px solid #b88718"
+          : "1px solid #e4e7ec",
       }}
     >
       <span style={styles.dayName}>
@@ -1478,8 +1478,8 @@ function DayStatus({
         style={{
           ...styles.dayMark,
           color: complete
-            ? "#F4C20D"
-            : "#666666",
+            ? "#b88718"
+            : "#98a2b3",
         }}
       >
         {complete ? "✓" : "—"}
@@ -1694,7 +1694,7 @@ function formatDisplayDate(value) {
 
 const styles = {
   goldLabel: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontWeight: "900",
     letterSpacing: "1.5px",
     fontSize: "11px",
@@ -1702,30 +1702,30 @@ const styles = {
   },
 
   title: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize:
       "clamp(32px, 6vw, 52px)",
     margin: "8px 0 10px",
   },
 
   description: {
-    color: "#BDBDBD",
+    color: "#667085",
     lineHeight: 1.6,
     maxWidth: "800px",
     marginBottom: "25px",
   },
 
   goalCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #F4C20D",
+      "1px solid #b88718",
     borderRadius: "14px",
     padding: "22px",
     marginBottom: "20px",
   },
 
   goalTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "25px",
     margin: "7px 0 0",
   },
@@ -1739,9 +1739,9 @@ const styles = {
   },
 
   targetCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "14px",
     padding: "20px",
     display: "flex",
@@ -1749,20 +1749,20 @@ const styles = {
   },
 
   targetValue: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "30px",
   },
 
   targetLabel: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "10px",
     marginTop: "5px",
     fontWeight: "800",
   },
 
   mealPlanCard: {
-    background: "#111111",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "16px",
     padding: "24px",
     marginBottom: "20px",
@@ -1778,8 +1778,8 @@ const styles = {
   },
 
   approvedMealBadge: {
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#b88718",
+    color: "#17212f",
     borderRadius: "999px",
     padding: "8px 12px",
     fontSize: "9px",
@@ -1796,15 +1796,15 @@ const styles = {
   },
 
   mealPlanTargetCard: {
-    background: "#050505",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "10px",
     padding: "14px",
   },
 
   mealPlanTargetValue: {
     display: "block",
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "21px",
     marginTop: "5px",
   },
@@ -1819,9 +1819,9 @@ const styles = {
 
   mealDayButton: {
     flex: "0 0 auto",
-    background: "#050505",
-    color: "#BDBDBD",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    color: "#667085",
+    border: "1px solid #e4e7ec",
     borderRadius: "8px",
     padding: "10px 13px",
     fontSize: "9px",
@@ -1830,9 +1830,9 @@ const styles = {
   },
 
   mealDayButtonActive: {
-    background: "#F4C20D",
-    color: "#050505",
-    borderColor: "#F4C20D",
+    background: "#b88718",
+    color: "#17212f",
+    borderColor: "#b88718",
   },
 
   selectedDayHeader: {
@@ -1844,15 +1844,15 @@ const styles = {
   },
 
   selectedDayTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "22px",
     margin: "4px 0 0",
   },
 
   mealCountBadge: {
-    color: "#BDBDBD",
-    background: "#050505",
-    border: "1px solid #2A2A2A",
+    color: "#667085",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "999px",
     padding: "7px 10px",
     fontSize: "9px",
@@ -1865,8 +1865,8 @@ const styles = {
   },
 
   clientMealCard: {
-    background: "#050505",
-    border: "1px solid #2A2A2A",
+    background: "#17212f",
+    border: "1px solid #e4e7ec",
     borderRadius: "12px",
     padding: "17px",
   },
@@ -1882,14 +1882,14 @@ const styles = {
   },
 
   clientMealType: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "8px",
     fontWeight: "900",
     letterSpacing: "1px",
   },
 
   clientMealName: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "18px",
     margin: "4px 0 0",
   },
@@ -1898,7 +1898,7 @@ const styles = {
     display: "flex",
     gap: "9px",
     flexWrap: "wrap",
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "9px",
     fontWeight: "800",
   },
@@ -1925,18 +1925,18 @@ const styles = {
   },
 
   clientFoodName: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "12px",
   },
 
   clientFoodServing: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "10px",
     fontWeight: "800",
   },
 
   clientFoodDetail: {
-    color: "#888888",
+    color: "#667085",
     fontSize: "10px",
   },
 
@@ -1944,7 +1944,7 @@ const styles = {
     display: "flex",
     gap: "8px",
     flexWrap: "wrap",
-    color: "#888888",
+    color: "#667085",
     fontSize: "9px",
   },
 
@@ -1953,29 +1953,29 @@ const styles = {
   },
 
   mealInstructionsTitle: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "8px",
     letterSpacing: "0.8px",
   },
 
   mealInstructionsText: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "11px",
     lineHeight: 1.6,
     margin: "5px 0 0",
   },
 
   clientMealNotes: {
-    color: "#888888",
+    color: "#667085",
     fontSize: "10px",
     lineHeight: 1.5,
     margin: "12px 0 0",
   },
 
   mealPlanEmpty: {
-    background: "#050505",
-    color: "#888888",
-    border: "1px dashed #2A2A2A",
+    background: "#17212f",
+    color: "#667085",
+    border: "1px dashed #e4e7ec",
     borderRadius: "10px",
     padding: "18px",
     lineHeight: 1.6,
@@ -1984,19 +1984,19 @@ const styles = {
 
   mealCoachNote: {
     marginTop: "16px",
-    borderLeft: "3px solid #F4C20D",
-    background: "#0B0B0B",
+    borderLeft: "3px solid #b88718",
+    background: "#17212f",
     padding: "14px",
   },
 
   mealCoachNoteTitle: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "9px",
     letterSpacing: "0.8px",
   },
 
   mealCoachNoteText: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "11px",
     lineHeight: 1.6,
     margin: "6px 0 0",
@@ -2004,9 +2004,9 @@ const styles = {
   },
 
   trackerCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "16px",
     padding: "24px",
     marginBottom: "20px",
@@ -2023,18 +2023,18 @@ const styles = {
   },
 
   loggedBadge: {
-    background: "#050505",
+    background: "#17212f",
     border:
-      "1px solid #F4C20D",
+      "1px solid #b88718",
     borderRadius: "999px",
     padding: "8px 12px",
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "10px",
     fontWeight: "900",
   },
 
   smallText: {
-    color: "#888888",
+    color: "#667085",
     fontSize: "12px",
     margin: "-5px 0 0",
   },
@@ -2047,9 +2047,9 @@ const styles = {
   },
 
   inputCard: {
-    background: "#050505",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "12px",
     padding: "15px",
     display: "block",
@@ -2064,13 +2064,13 @@ const styles = {
   },
 
   inputLabel: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "10px",
     fontWeight: "900",
   },
 
   inputTarget: {
-    color: "#888888",
+    color: "#667085",
     fontSize: "10px",
   },
 
@@ -2078,7 +2078,7 @@ const styles = {
     display: "flex",
     alignItems: "center",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "8px",
     overflow: "hidden",
   },
@@ -2086,8 +2086,8 @@ const styles = {
   input: {
     width: "100%",
     boxSizing: "border-box",
-    background: "#111111",
-    color: "#FFFFFF",
+    background: "#17212f",
+    color: "#17212f",
     border: "none",
     outline: "none",
     padding: "13px",
@@ -2095,7 +2095,7 @@ const styles = {
   },
 
   unit: {
-    color: "#F4C20D",
+    color: "#b88718",
     padding: "0 12px",
     fontWeight: "900",
     fontSize: "12px",
@@ -2103,7 +2103,7 @@ const styles = {
 
   progressBackground: {
     height: "7px",
-    background: "#2A2A2A",
+    background: "#e4e7ec",
     borderRadius: "20px",
     overflow: "hidden",
     marginTop: "12px",
@@ -2111,14 +2111,14 @@ const styles = {
 
   progressFill: {
     height: "100%",
-    background: "#F4C20D",
+    background: "#b88718",
     borderRadius: "20px",
     transition:
       "width 0.25s ease",
   },
 
   label: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "10px",
     fontWeight: "900",
     letterSpacing: "1px",
@@ -2131,10 +2131,10 @@ const styles = {
   textarea: {
     width: "100%",
     boxSizing: "border-box",
-    background: "#050505",
-    color: "#FFFFFF",
+    background: "#17212f",
+    color: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "9px",
     padding: "14px",
     resize: "vertical",
@@ -2144,8 +2144,8 @@ const styles = {
 
   saveButton: {
     width: "100%",
-    background: "#F4C20D",
-    color: "#050505",
+    background: "#b88718",
+    color: "#17212f",
     border: "none",
     borderRadius: "10px",
     padding: "15px",
@@ -2156,8 +2156,8 @@ const styles = {
 
   disabledButton: {
     width: "100%",
-    background: "#2A2A2A",
-    color: "#777777",
+    background: "#e4e7ec",
+    color: "#667085",
     border: "none",
     borderRadius: "10px",
     padding: "15px",
@@ -2166,9 +2166,9 @@ const styles = {
   },
 
   message: {
-    color: "#F4C20D",
+    color: "#b88718",
     border:
-      "1px solid #F4C20D",
+      "1px solid #b88718",
     borderRadius: "9px",
     padding: "12px",
     marginTop: "15px",
@@ -2176,16 +2176,16 @@ const styles = {
   },
 
   loadingBox: {
-    background: "#050505",
-    color: "#BDBDBD",
+    background: "#17212f",
+    color: "#667085",
     borderRadius: "10px",
     padding: "20px",
   },
 
   weekCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "15px",
     padding: "22px",
     marginBottom: "20px",
@@ -2200,7 +2200,7 @@ const styles = {
   },
 
   weekScore: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "28px",
   },
 
@@ -2214,9 +2214,9 @@ const styles = {
   },
 
   dayCard: {
-    background: "#050505",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "9px",
     padding: "10px 5px",
     textAlign: "center",
@@ -2225,7 +2225,7 @@ const styles = {
 
   dayName: {
     display: "block",
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "9px",
     fontWeight: "800",
   },
@@ -2237,9 +2237,9 @@ const styles = {
   },
 
   progressCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "15px",
     padding: "22px",
     marginBottom: "20px",
@@ -2257,41 +2257,41 @@ const styles = {
   },
 
   progressRowLabel: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "13px",
   },
 
   progressRowValue: {
-    color: "#BDBDBD",
+    color: "#667085",
     fontSize: "12px",
   },
 
   sectionCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "15px",
     padding: "25px",
     marginBottom: "20px",
   },
 
   coachCard: {
-    background: "#111111",
+    background: "#17212f",
     borderLeft:
-      "4px solid #F4C20D",
+      "4px solid #b88718",
     borderRadius: "8px",
     padding: "22px",
     marginBottom: "20px",
   },
 
   cardTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     fontSize: "23px",
     margin: "7px 0 12px",
   },
 
   bodyText: {
-    color: "#BDBDBD",
+    color: "#667085",
     lineHeight: 1.7,
     whiteSpace: "pre-line",
   },
@@ -2305,9 +2305,9 @@ const styles = {
   },
 
   foundationCard: {
-    background: "#050505",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "12px",
     padding: "18px",
     display: "flex",
@@ -2315,50 +2315,50 @@ const styles = {
   },
 
   foundationNumber: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontWeight: "900",
     fontSize: "12px",
   },
 
   foundationTitle: {
-    color: "#FFFFFF",
+    color: "#17212f",
     margin: "0 0 5px",
     fontSize: "16px",
   },
 
   foundationText: {
-    color: "#BDBDBD",
+    color: "#667085",
     margin: 0,
     lineHeight: 1.5,
     fontSize: "13px",
   },
 
   emptyCard: {
-    background: "#111111",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "15px",
     padding: "25px",
     marginTop: "20px",
   },
 
   disclaimer: {
-    background: "#0B0B0B",
+    background: "#17212f",
     border:
-      "1px solid #2A2A2A",
+      "1px solid #e4e7ec",
     borderRadius: "12px",
     padding: "18px",
     marginTop: "25px",
   },
 
   disclaimerTitle: {
-    color: "#F4C20D",
+    color: "#b88718",
     fontSize: "10px",
     letterSpacing: "1px",
   },
 
   disclaimerText: {
-    color: "#888888",
+    color: "#667085",
     fontSize: "12px",
     lineHeight: 1.5,
     marginBottom: 0,

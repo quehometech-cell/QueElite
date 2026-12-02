@@ -573,3 +573,33 @@ body a[style*="rgb(244, 194, 13)"] {
 .gcr-member :is(label,small,p) {
   color: #475467 !important;
 }
+
+
+/* Fix navy (#17212f) hardcoded in portal cards and controls. */
+body .gcr-coach [style*="background: #17212f"],
+body .gcr-coach [style*="background:#17212f"],
+body .gcr-coach [style*="background: rgb(23, 33, 47)"],
+body .gcr-member [style*="background: #17212f"],
+body .gcr-member [style*="background:#17212f"],
+body .gcr-member [style*="background: rgb(23, 33, 47)"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #17212f !important;
+  border-color: #e4e7ec !important;
+  box-shadow: 0 8px 28px rgba(16,24,40,.06) !important;
+}
+body .gcr-coach button[style*="#17212f"],
+body .gcr-coach button[style*="rgb(23, 33, 47)"],
+body .gcr-member button[style*="#17212f"],
+body .gcr-member button[style*="rgb(23, 33, 47)"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #17212f !important;
+  border: 1px solid #cbd5e1 !important;
+}
+body .gcr-coach .gcr-coach-content,
+body .gcr-coach .gcr-coach-sidebar,
+body .gcr-coach .gcr-coach-shell {
+  background: #f5f7fa !important;
+  color: #17212f !important;
+}

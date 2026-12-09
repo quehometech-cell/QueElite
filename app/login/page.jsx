@@ -163,6 +163,7 @@ export default function LoginPage() {
 
   return (
     <main
+      className="gcr-login-page"
       style={{
         minHeight: "100vh",
         background: "#050505",

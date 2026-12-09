@@ -40,7 +40,7 @@ export default function RootLayout({ children }) {
           }) }}
         />
         <PWARegister />
-        {children}
+        <div className="gcr-public">{children}</div>
         <MarketingChrome>
         <LeadAssistant />
         <div className="site-action-bar" style={{ position:"fixed", left:0, right:0, bottom:"env(safe-area-inset-bottom)", zIndex:9998, display:"grid", gridTemplateColumns:"1fr 1fr", gap:"8px", padding:"8px 12px", boxSizing:"border-box", background:"rgba(5,5,5,.97)", borderTop:"1px solid #292929", backdropFilter:"blur(10px)", paddingBottom:"calc(8px + env(safe-area-inset-bottom))" }}>

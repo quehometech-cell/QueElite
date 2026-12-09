@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "Personal Trainer in Villa Rica, GA | Get Cha Right Fitness",
-  description: "Build strength, improve mobility, and stay consistent with personalized online, hybrid, and in-person coaching from Coach Que in Villa Rica and west Atlanta.",
+  title: "Corrective Strength & Performance Coaching | Get Cha Right Fitness",
+  description: "Build strength, improve movement, and train with confidence through corrective exercise, performance coaching, and nutrition support in West Atlanta or online.",
   alternates: { canonical: "/" },
   openGraph: { title: "Get Cha Right Fitness | Personal Training & Online Coaching", description: "Personalized strength, mobility, and fitness coaching in Villa Rica and west Atlanta.", url: "https://www.getcharightfitness.com", siteName: "Get Cha Right Fitness", type: "website" }
 };
@@ -10,17 +10,17 @@ const businessSchema = {
   "@type": "ProfessionalService",
   name: "Get Cha Right Fitness",
   url: "https://www.getcharightfitness.com",
-  description: "Personal training, strength and conditioning, corrective exercise, nutrition coaching, and online and hybrid fitness coaching.",
-  areaServed: [{ "@type": "Place", name: "Villa Rica, Georgia" }, { "@type": "Place", name: "West Atlanta, Georgia" }],
-  founder: { "@type": "Person", name: "Que Kirby", jobTitle: "Certified Personal Trainer" },
+  description: "Corrective strength, performance, and nutrition coaching for adults over 35, former athletes, and busy adults in Villa Rica, Douglasville, Lithia Springs, and West Atlanta, Georgia.",
+  areaServed: [{ "@type": "Place", name: "Villa Rica, Georgia" }, { "@type": "Place", name: "Douglasville, Georgia" }, { "@type": "Place", name: "Lithia Springs, Georgia" }, { "@type": "Place", name: "West Atlanta, Georgia" }],
+  founder: { "@type": "Person", name: "Que Kirby", jobTitle: "Certified Personal Trainer, Strength & Conditioning Coach, Corrective Exercise Specialist, and Certified Nutritionist" },
   hasOfferCatalog: { "@type": "OfferCatalog", name: "Personal Training and Fitness Coaching" }
 };
 
 const goals = [
-  ["01", "Lose body fat", "Build a sustainable routine with strength training, conditioning, and practical nutrition guidance."],
-  ["02", "Build muscle & strength", "Follow a progressive plan designed around your experience, equipment, and schedule."],
-  ["03", "Move and feel better", "Add mobility, corrective exercise, and conditioning to a well-rounded training plan."],
-  ["04", "Get consistent again", "Start with a realistic workload, clear direction, and accountability that fits real life."]
+  ["01", "Build strength after 35", "Develop practical strength and muscle with progressive training built around your current ability."],
+  ["02", "Return to your athletic side", "Rebuild conditioning, stability, and confidence with performance-focused coaching."],
+  ["03", "Train around movement limitations", "Use thoughtful exercise selection, mobility, and corrective strategies to support better movement."],
+  ["04", "Make consistency sustainable", "Fit structured training and realistic nutrition habits into a busy schedule."]
 ];
 
 const steps = [
@@ -36,7 +36,7 @@ export default function Home() {
       <header className="gcr-header">
         <a className="gcr-brand" href="/" aria-label="Get Cha Right Fitness home"><span className="brand-mark">G</span><span>GET CHA RIGHT <small>FITNESS</small></span></a>
         <nav className="gcr-nav" aria-label="Main navigation">
-          <a href="/services">Coaching</a><a href="/pricing">Pricing</a><a href="/about">Meet Que</a><a href="/for-coaches">For Coaches</a>
+          <a href="/services">Coaching</a><a href="/pricing">Pricing</a><a href="/about">Meet Que</a>
         </nav>
         <div className="gcr-head-actions"><a className="member-link" href="/login">Member login</a><a className="button button-gold button-small" href="/contact">Free consultation <span>↗</span></a></div>
       </header>
@@ -45,10 +45,10 @@ export default function Home() {
         <div className="hero-inner">
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-line"></span> PERSONAL TRAINING · ONLINE COACHING · WEST ATLANTA</div>
-            <h1>Build strength.<br/><em>Move with purpose.</em><br/>Make it last.</h1>
-            <p className="hero-lead">Training should work with your life—not take it over. Get a clear plan, practical coaching, and accountability built around your goals.</p>
-            <div className="hero-actions"><a className="button button-gold" href="/contact">Talk with Coach Que <span>↗</span></a><a className="button button-outline" href="/starter-kit">Try the free 3-day preview</a></div>
-            <div className="hero-proof"><span className="proof-stars">★★★★★</span><span>Personal coaching for real-life goals</span><span className="proof-dot">·</span><span>Villa Rica + online</span></div>
+            <h1>Build strength.<br/><em>Move with confidence.</em><br/>Train with purpose.</h1>
+            <p className="hero-lead">Build real strength without ignoring the way your body moves. With 10 years of coaching experience, including five years of U.S. Army fitness leadership, Get Cha Right combines corrective exercise, performance training, and practical nutrition to help adults over 35 train smarter and move with confidence.</p>
+            <div className="hero-actions"><a className="button button-gold" href="/starter-kit">Get my free 3-day workout preview <span>↗</span></a><a className="button button-outline" href="/pricing">Explore coaching plans</a></div>
+            <div className="hero-proof"><span className="proof-stars">★★★★★</span><span>10 years coaching experience</span><span className="proof-dot">·</span><span>In-person, hybrid + online</span></div>
           </div>
           <div className="hero-art" aria-label="Get Cha Right Fitness brand graphic">
             <div className="art-orbit orbit-one"></div><div className="art-orbit orbit-two"></div>
@@ -61,16 +61,16 @@ export default function Home() {
         <div className="hero-bottom"><span>COACHING THAT MEETS YOU WHERE YOU ARE</span><span>01 — 04</span></div>
       </section>
 
-      <section className="trust-strip"><div><strong>ISSA CERTIFIED</strong><span>Personal Training · Corrective Exercise · Strength & Conditioning · Nutrition</span></div><div><strong>FLEXIBLE FORMATS</strong><span>In-person · Hybrid · Online</span></div><div><strong>LOCAL ROOTS</strong><span>Villa Rica · Douglasville · West Atlanta</span></div></section>
+      <section className="trust-strip"><div><strong>10 YEARS OF COACHING</strong><span>5 years U.S. Army fitness leadership · 5 years civilian coaching</span></div><div><strong>FLEXIBLE FORMATS</strong><span>In-person · Hybrid · Online</span></div><div><strong>WEST ATLANTA</strong><span>Villa Rica · Douglasville · Lithia Springs</span></div></section>
 
       <section className="section goals-section">
-        <div className="section-heading"><div><div className="eyebrow dark-eyebrow">START WITH YOUR GOAL</div><h2>What are you<br/><em>working toward?</em></h2></div><p>There is no one-size-fits-all starting point. We build your training around what matters to you, what you can do today, and the time you have available.</p></div>
+        <div className="section-heading"><div><div className="eyebrow dark-eyebrow">START WITH YOUR GOAL</div><h2>Strength for the life<br/><em>you want to live.</em></h2></div><p>For busy adults over 35, former athletes, and people returning to training, the right starting point matters. Your plan should respect your experience, movement, and current capacity while helping you progress.</p></div>
         <div className="goal-grid">{goals.map(([n,t,d])=><article className="goal-card" key={n}><span className="goal-number">{n}</span><div><h3>{t}</h3><p>{d}</p></div><span className="goal-arrow">↗</span></article>)}</div>
       </section>
 
       <section className="dark-band">
-        <div className="section split-section"><div><div className="eyebrow"><span className="eyebrow-line"></span> A COACHING PLAN, NOT A GUESSING GAME</div><h2>Structure when you need it.<br/><em>Support when it counts.</em></h2><p>Get Cha Right combines purposeful strength training, movement work, and accountability. Your plan can evolve as your schedule, confidence, and goals change.</p><a className="text-link" href="/services">Explore coaching options <span>→</span></a></div>
-          <div className="feature-list"><div><span>01</span><div><strong>Personalized training</strong><p>Programming shaped around your goals, experience, and available equipment.</p></div></div><div><span>02</span><div><strong>Practical nutrition guidance</strong><p>Build habits and targets you can use in everyday life.</p></div></div><div><span>03</span><div><strong>Progress and accountability</strong><p>Check-ins and adjustments help you stay focused and see where you are going.</p></div></div><div><span>04</span><div><strong>Mobility and movement</strong><p>Make room for better movement, conditioning, and recovery.</p></div></div></div>
+        <div className="section split-section"><div><div className="eyebrow"><span className="eyebrow-line"></span> A COACHING PLAN, NOT A GUESSING GAME</div><h2>Corrective exercise.<br/><em>Performance-driven strength.</em></h2><p>With a background in U.S. Army fitness leadership and civilian coaching, Que brings discipline and performance principles to individualized training. The focus is building strength, improving movement quality, and progressing at a pace that makes sense for your body.</p><a className="text-link" href="/services">Explore coaching options <span>→</span></a></div>
+          <div className="feature-list"><div><span>01</span><div><strong>Corrective exercise strategies</strong><p>Thoughtful movement assessment and exercise selection to address limitations and support better mechanics.</p></div></div><div><span>02</span><div><strong>Strength and conditioning</strong><p>Build muscle, strength, work capacity, and confidence through progressive training.</p></div></div><div><span>03</span><div><strong>Personal coaching portal</strong><p>Access your workouts, form videos, nutrition tracking, and coaching updates in one place.</p></div></div><div><span>04</span><div><strong>Nutrition and accountability</strong><p>Get practical nutrition coaching, check-ins, and adjustments that support your goals.</p></div></div></div>
         </div>
       </section>
 
@@ -79,13 +79,13 @@ export default function Home() {
         <div className="steps-grid">{steps.map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div>
       </section>
 
-      <section className="coach-band"><div className="coach-inner"><div className="coach-monogram">QK</div><div className="coach-copy"><div className="eyebrow"><span className="eyebrow-line"></span> MEET YOUR COACH</div><h2>Coaching built on<br/><em>experience and intention.</em></h2><p>Que Kirby is a U.S. Army veteran and ISSA-certified coach in personal training, corrective exercise, strength and conditioning, and nutrition. His approach is straightforward: understand your starting point, build a plan, and help you follow through.</p><a className="text-link" href="/about">Get to know Que <span>→</span></a></div></div></section>
+      <section className="coach-band"><div className="coach-inner"><div className="coach-monogram">QK</div><div className="coach-copy"><div className="eyebrow"><span className="eyebrow-line"></span> MEET YOUR COACH</div><h2>Military discipline.<br/><em>Performance-minded coaching.</em></h2><p>Que Kirby brings 10 years of coaching experience: five years of U.S. Army fitness leadership and five years of civilian coaching. He is a Certified Personal Trainer, Strength & Conditioning Coach, Corrective Exercise Specialist, and Certified Nutritionist. His approach combines structure, individualized programming, and practical coaching to help clients build strength with confidence.</p><a className="text-link" href="/about">Get to know Que <span>→</span></a></div></div></section>
 
-      <section className="section reviews-section"><div className="section-heading"><div><div className="eyebrow dark-eyebrow">KIND WORDS</div><h2>Good coaching<br/><em>makes a difference.</em></h2></div><a className="text-link dark-link" href="/contact">Start a conversation <span>→</span></a></div><div className="review-grid"><blockquote><div className="review-stars">★★★★★</div><p>“Amazing knowledge and expertise! atmosphere was wonderful as well. Highly recommend”</p><footer>Kevonta Cropper <span>Google Review</span></footer></blockquote><blockquote><div className="review-stars">★★★★★</div><p>“Laquince gone get you right. Great motivation and dedication”</p><footer>Nolyt Ylrae <span>Google Review</span></footer></blockquote></div></section>
+      <section className="section reviews-section"><div className="section-heading"><div><div className="eyebrow dark-eyebrow">CLIENT FEEDBACK</div><h2>Coaching that<br/><em>keeps you moving.</em></h2></div><a className="text-link dark-link" href="/contact">Start a conversation <span>→</span></a></div><div className="review-grid"><blockquote><div className="review-stars">★★★★★</div><p>“Amazing knowledge and expertise! atmosphere was wonderful as well. Highly recommend”</p><footer>Kevonta Cropper <span>Google Review</span></footer></blockquote><blockquote><div className="review-stars">★★★★★</div><p>“Laquince gone get you right. Great motivation and dedication”</p><footer>Nolyt Ylrae <span>Google Review</span></footer></blockquote></div></section>
 
-      <section className="final-cta"><div className="eyebrow">YOUR NEXT STEP</div><h2>Ready to get<br/><em>cha right?</em></h2><p>Tell us what you are working toward. We will talk through your options and find a sensible place to start.</p><div className="hero-actions"><a className="button button-dark" href="/contact">Book a free consultation <span>↗</span></a><a className="button button-light-outline" href="/pricing">View coaching prices</a></div><small>No pressure. Just a conversation about your goals.</small></section>
+      <section className="final-cta"><div className="eyebrow">YOUR NEXT STEP</div><h2>Ready to build<br/><em>strength that lasts?</em></h2><p>Start with the free three-day custom workout preview. Tell us about your goals and training history, and get a personalized starting point.</p><div className="hero-actions"><a className="button button-dark" href="/starter-kit">Get my free 3-day preview <span>↗</span></a><a className="button button-light-outline" href="/pricing">View coaching plans</a></div><small>No pressure. Just a conversation about your goals.</small></section>
 
-      <footer className="gcr-footer"><a className="gcr-brand" href="/"><span className="brand-mark">G</span><span>GET CHA RIGHT <small>FITNESS</small></span></a><p>Personal training and online coaching for stronger, more capable living.</p><div><a href="/services">Coaching</a><a href="/pricing">Pricing</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/login">Member login</a></div><small>© {new Date().getFullYear()} Get Cha Right Fitness · Villa Rica, Georgia</small></footer>
+      <footer className="gcr-footer"><a className="gcr-brand" href="/"><span className="brand-mark">G</span><span>GET CHA RIGHT <small>FITNESS</small></span></a><p>Corrective exercise, strength, performance, and nutrition coaching.</p><div><a href="/services">Coaching</a><a href="/pricing">Pricing</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/login">Member login</a></div><small>© {new Date().getFullYear()} Get Cha Right Fitness · Villa Rica, Georgia</small></footer>
     </main>
     <style>{`
       .gcr-home{--gold:#e6b91e;--ink:#11110f;--muted:#6f706c;--paper:#f4f2ec;background:#f4f2ec;color:#171714;font-family:Arial,Helvetica,sans-serif;overflow:hidden}

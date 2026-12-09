@@ -656,3 +656,12 @@ body .gcr-coach .gcr-coach-shell {
  .gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page) > section { padding-left:20px !important; padding-right:20px !important; }
  .gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page) > nav > div { gap:12px !important; }
 }
+
+/* Ensure nested copy inside cards also has readable contrast on white surfaces. */
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page) > section p,
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page) > section li { color:#596579 !important; }
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page) > section h1,
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page) > section h2,
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page) > section h3 { color:#172b4d !important; }
+.gcr-public > main.gcr-member,
+.gcr-public > main.gcr-coach { background:var(--gcr-bg) !important; }

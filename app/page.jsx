@@ -36,7 +36,7 @@ export default function Home() {
       <header className="gcr-header">
         <a className="gcr-brand" href="/" aria-label="Get Cha Right Fitness home"><span className="brand-mark">G</span><span>GET CHA RIGHT <small>FITNESS</small></span></a>
         <nav className="gcr-nav" aria-label="Main navigation">
-          <a href="/services">Coaching</a><a href="/pricing">Pricing</a><a href="/about">Meet Que</a>
+          <a href="/services">Coaching</a><a href="/online-coaching">Online coaching</a><a href="/pricing">Georgia pricing</a><a href="/about">Meet Que</a>
         </nav>
         <div className="gcr-head-actions"><a className="member-link" href="/login">Member login</a><a className="button button-gold button-small" href="/contact">Free consultation <span>↗</span></a></div>
       </header>
@@ -47,7 +47,7 @@ export default function Home() {
             <div className="eyebrow"><span className="eyebrow-line"></span> PERSONAL TRAINING · ONLINE COACHING · WEST ATLANTA</div>
             <h1>Build strength.<br/><em>Move with confidence.</em><br/>Train with purpose.</h1>
             <p className="hero-lead">Build real strength without ignoring the way your body moves. With 10 years of coaching experience, including five years of U.S. Army fitness leadership, Get Cha Right combines corrective exercise, performance training, and practical nutrition to help adults over 35 train smarter and move with confidence.</p>
-            <div className="hero-actions"><a className="button button-gold" href="/starter-kit">Get my free 3-day workout preview <span>↗</span></a><a className="button button-outline" href="/pricing">Explore coaching plans</a></div>
+            <div className="hero-actions"><a className="button button-gold" href="/online-coaching">Explore 12-week online coaching <span>↗</span></a><a className="button button-outline" href="/pricing">Georgia coaching options</a></div>
             <div className="hero-proof"><span className="proof-stars">★★★★★</span><span>10 years coaching experience</span><span className="proof-dot">·</span><span>In-person, hybrid + online</span></div>
           </div>
           <div className="hero-art" aria-label="Get Cha Right Fitness brand graphic">
@@ -83,7 +83,7 @@ export default function Home() {
 
       <section className="section reviews-section"><div className="section-heading"><div><div className="eyebrow dark-eyebrow">CLIENT FEEDBACK</div><h2>Coaching that<br/><em>keeps you moving.</em></h2></div><a className="text-link dark-link" href="/contact">Start a conversation <span>→</span></a></div><div className="review-grid"><blockquote><div className="review-stars">★★★★★</div><p>“Amazing knowledge and expertise! atmosphere was wonderful as well. Highly recommend”</p><footer>Kevonta Cropper <span>Google Review</span></footer></blockquote><blockquote><div className="review-stars">★★★★★</div><p>“Laquince gone get you right. Great motivation and dedication”</p><footer>Nolyt Ylrae <span>Google Review</span></footer></blockquote></div></section>
 
-      <section className="final-cta"><div className="eyebrow">YOUR NEXT STEP</div><h2>Ready to build<br/><em>strength that lasts?</em></h2><p>Start with the free three-day custom workout preview. Tell us about your goals and training history, and get a personalized starting point.</p><div className="hero-actions"><a className="button button-dark" href="/starter-kit">Get my free 3-day preview <span>↗</span></a><a className="button button-light-outline" href="/pricing">View coaching plans</a></div><small>No pressure. Just a conversation about your goals.</small></section>
+      <section className="final-cta"><div className="eyebrow">YOUR NEXT STEP</div><h2>Ready to build<br/><em>strength that lasts?</em></h2><p>Choose the coaching path that fits your goals. Explore the dedicated 12-week online program or review in-person and hybrid options across west Atlanta.</p><div className="hero-actions"><a className="button button-dark" href="/online-coaching">Explore 12-week online coaching <span>↗</span></a><a className="button button-light-outline" href="/pricing">View Georgia coaching</a></div><small>No pressure. Just a conversation about your goals.</small></section>
 
       <footer className="gcr-footer"><a className="gcr-brand" href="/"><span className="brand-mark">G</span><span>GET CHA RIGHT <small>FITNESS</small></span></a><p>Corrective exercise, strength, performance, and nutrition coaching.</p><div><a href="/services">Coaching</a><a href="/pricing">Pricing</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/login">Member login</a></div><small>© {new Date().getFullYear()} Get Cha Right Fitness · Villa Rica, Georgia</small></footer>
     </main>

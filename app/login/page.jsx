@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
+import { VALID_PACKAGE_KEYS as VALID_PACKAGES } from "../../lib/packages.js";
 
 const RESET_REDIRECT_URL =
   "https://www.getcharightfitness.com/reset-password";
 
-const VALID_PACKAGES = ["4", "6", "8", "12"];
 
 export default function LoginPage() {
   const router = useRouter();

@@ -4,32 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
 
-const PACKAGES = {
-  4: {
-    weeks: 4,
-    name: "4-Week Coaching Kickstart",
-    todayPrice: 149,
-    totalPrice: 149,
-  },
-  6: {
-    weeks: 6,
-    name: "6-Week Coaching",
-    todayPrice: 199,
-    totalPrice: 199,
-  },
-  8: {
-    weeks: 8,
-    name: "8-Week Transformation Coaching",
-    todayPrice: 249,
-    totalPrice: 498,
-  },
-  12: {
-    weeks: 12,
-    name: "12-Week Transformation Coaching",
-    todayPrice: 349,
-    totalPrice: 698,
-  },
-};
+import { CHECKOUT_PACKAGES } from "../../lib/packages.js";
+
+const PACKAGES = CHECKOUT_PACKAGES;
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -120,7 +97,7 @@ export default function CheckoutPage() {
 
         if (!session?.access_token) {
           router.replace(
-            `/login?package=${pkg.weeks}`
+            `/login?package=${pkg.key}`
           );
           return;
         }
@@ -152,7 +129,7 @@ export default function CheckoutPage() {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              packageWeeks: pkg.weeks,
+              packageKey: pkg.key,
             }),
           }
         );

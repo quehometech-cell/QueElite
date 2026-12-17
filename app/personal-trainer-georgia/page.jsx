@@ -109,7 +109,7 @@ export default function PersonalTrainerGeorgia() {
             marginTop: "32px",
           }}
         >
-          <a href="/join" style={primaryButton}>
+          <a href="/online-coaching" style={primaryButton}>
             START YOUR TRANSFORMATION →
           </a>
 
@@ -440,7 +440,7 @@ export default function PersonalTrainerGeorgia() {
             gap: "14px",
           }}
         >
-          <a href="/join" style={primaryButton}>
+          <a href="/online-coaching" style={primaryButton}>
             START YOUR TRANSFORMATION →
           </a>
 

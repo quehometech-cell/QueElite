@@ -1,51 +1,30 @@
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
 
-const PACKAGES = {
-  4: {
-    weeks: 4,
-    packageId: 2,
-    name: "4-Week Coaching Kickstart",
-    priceId: process.env.STRIPE_PRICE_4_WEEK || "price_1UI5TYAqc3ss0YxT4VQiMh8K",
-    paymentNumber: 1,
-    totalPayments: 1,
-    totalCents: 14900,
-    splitPayment: false,
-  },
+import { getCheckoutPackage } from "../../../lib/packages.js";
 
-  6: {
-    weeks: 6,
-    packageId: 3,
-    name: "6-Week Coaching",
-    priceId: process.env.STRIPE_PRICE_6_WEEK || "price_1UI5UBAqc3ss0YxTfGcNHEM",
-    paymentNumber: 1,
-    totalPayments: 1,
-    totalCents: 19900,
-    splitPayment: false,
-  },
-
-  8: {
-    weeks: 8,
-    packageId: 4,
-    name: "8-Week Transformation Coaching",
-    priceId: process.env.STRIPE_PRICE_8_WEEK || "price_1UI5V1Aqc3ss0YxTGynVQvry",
-    paymentNumber: 1,
-    totalPayments: 2,
-    totalCents: 49800,
-    splitPayment: true,
-  },
-
-  12: {
-    weeks: 12,
-    packageId: 1,
-    name: "12-Week Transformation Coaching",
-    priceId: process.env.STRIPE_PRICE_12_WEEK || "price_1UI5VIAqc3ss0YxTO7Wm4HvN",
-    paymentNumber: 1,
-    totalPayments: 2,
-    totalCents: 69800,
-    splitPayment: true,
-  },
+/*
+ * Live Stripe prices for the 12-week program. Environment variables
+ * override them (for example with test-mode prices on a preview).
+ * If a price ID is blank, checkout uses the amount below directly.
+ */
+const PRICE_IDS = {
+  "12": process.env.STRIPE_PRICE_12_WEEK_FULL ?? "price_1Unha5Aqc3ss0YxTpA9rK7UQ",
+  "12-3pay": process.env.STRIPE_PRICE_12_WEEK_INSTALLMENT ?? "price_1UnhaCAqc3ss0YxT3VNaKHmS",
 };
+
+function lineItemFor(pkg) {
+  const price = PRICE_IDS[pkg.key];
+  if (price) return { price, quantity: 1 };
+  return {
+    quantity: 1,
+    price_data: {
+      currency: "usd",
+      unit_amount: pkg.installmentCents,
+      product_data: { name: pkg.name },
+    },
+  };
+}
 
 const getStripe = () => {
   if (!process.env.STRIPE_SECRET_KEY) {
@@ -130,12 +109,11 @@ export async function POST(request) {
       .json()
       .catch(() => ({}));
 
-    const selectedWeeks = Number(
-      body?.packageWeeks
+    // packageKey is "12" (paid in full) or "12-3pay" (3 payments).
+    // Older pages sent packageWeeks; 12 still maps to paid in full.
+    const selectedPackage = getCheckoutPackage(
+      body?.packageKey ?? body?.packageWeeks
     );
-
-    const selectedPackage =
-      PACKAGES[selectedWeeks];
 
     if (!selectedPackage) {
       return Response.json(
@@ -149,18 +127,21 @@ export async function POST(request) {
       );
     }
 
+    const isSplitPayment =
+      selectedPackage.totalPayments > 1;
+
     /*
-     * For 8/12-week split-payment plans we
+     * For payment plans we
      * create/reuse a Stripe Customer.
      *
-     * This is necessary because payment #2
-     * will be charged later using the saved
+     * This is necessary because later payments
+     * will be charged using the saved
      * payment method from payment #1.
      */
 
     let stripeCustomerId = null;
 
-    if (selectedPackage.splitPayment) {
+    if (isSplitPayment) {
       /*
        * First check whether this Supabase
        * user already has a Stripe customer
@@ -223,9 +204,9 @@ export async function POST(request) {
       package_name:
         selectedPackage.name,
 
-      payment_number: String(
-        selectedPackage.paymentNumber
-      ),
+      package_key: selectedPackage.key,
+
+      payment_number: "1",
 
       total_payments: String(
         selectedPackage.totalPayments
@@ -235,8 +216,12 @@ export async function POST(request) {
         selectedPackage.totalCents
       ),
 
+      installment_cents: String(
+        selectedPackage.installmentCents
+      ),
+
       payment_plan:
-        selectedPackage.splitPayment
+        isSplitPayment
           ? "split"
           : "paid_in_full",
     };
@@ -244,12 +229,7 @@ export async function POST(request) {
     const checkoutConfig = {
       mode: "payment",
 
-      line_items: [
-        {
-          price: selectedPackage.priceId,
-          quantity: 1,
-        },
-      ],
+      line_items: [lineItemFor(selectedPackage)],
 
       client_reference_id: user.id,
 
@@ -260,10 +240,10 @@ export async function POST(request) {
       },
 
       success_url:
-        `https://www.getcharightfitness.com/payment-success?session_id={CHECKOUT_SESSION_ID}&package=${selectedPackage.weeks}`,
+        `https://www.getcharightfitness.com/payment-success?session_id={CHECKOUT_SESSION_ID}&package=${selectedPackage.key}`,
 
       cancel_url:
-        `https://www.getcharightfitness.com/checkout?package=${selectedPackage.weeks}`,
+        `https://www.getcharightfitness.com/checkout?package=${selectedPackage.key}`,
 
       allow_promotion_codes: true,
     };
@@ -276,7 +256,7 @@ export async function POST(request) {
      * method for future off-session use.
      */
 
-    if (selectedPackage.splitPayment) {
+    if (isSplitPayment) {
       checkoutConfig.customer =
         stripeCustomerId;
 
@@ -288,7 +268,7 @@ export async function POST(request) {
       };
     } else {
       /*
-       * 4/6-week packages are fully paid
+       * Paid-in-full packages are fully paid
        * during checkout, so no future
        * automatic charge is required.
        */

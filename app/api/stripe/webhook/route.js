@@ -1,5 +1,7 @@
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
+import { INSTALLMENT_INTERVAL_DAYS } from "../../../../lib/packages.js";
+import { updateAfterPayment } from "../../../../lib/installments.js";
 
 export const runtime = "nodejs";
 
@@ -98,26 +100,24 @@ async function activateClientPackage({
     addDays(today, packageWeeks * 7)
   );
 
-  const isSplitPayment =
-    packageWeeks === 8 || packageWeeks === 12;
+  // How many payments this plan has, from the checkout metadata.
+  const totalPayments = Math.max(
+    1,
+    Number(session.metadata?.total_payments) || 1
+  );
+
+  const isSplitPayment = totalPayments > 1;
 
   let nextPaymentDate = null;
   let nextPaymentAmountCents = null;
 
-  if (packageWeeks === 8) {
-    // Beginning of Week 5 = 4 weeks after start.
+  if (isSplitPayment) {
+    // Later payments are the same as the first one, about a month apart.
     nextPaymentDate = toDateString(
-      addDays(today, 28)
+      addDays(today, INSTALLMENT_INTERVAL_DAYS)
     );
-    nextPaymentAmountCents = 24900;
-  }
-
-  if (packageWeeks === 12) {
-    // Beginning of Week 7 = 6 weeks after start.
-    nextPaymentDate = toDateString(
-      addDays(today, 42)
-    );
-    nextPaymentAmountCents = 34900;
+    nextPaymentAmountCents =
+      Number(session.metadata?.installment_cents) || null;
   }
 
   const stripeCustomerId =
@@ -137,7 +137,7 @@ async function activateClientPackage({
       ? "split"
       : "paid_in_full",
 
-    total_payments: isSplitPayment ? 2 : 1,
+    total_payments: totalPayments,
     payments_completed: 1,
 
     next_payment_date: nextPaymentDate,
@@ -337,13 +337,24 @@ async function handleCoachCheckout({ supabaseAdmin, stripe, session }) {
   await syncCoachSubscription({ supabaseAdmin, subscription });
 }
 
+/*
+ * LATER PAYMENT SUCCESS (payment 2, 3, ...)
+ *
+ * The daily payment job charges each later payment with
+ * metadata payment_number = N and client_package_id.
+ * When Stripe confirms the charge, record it and schedule
+ * the next one, or close out the plan after the last one.
+ */
 async function handleSecondPaymentSucceeded({
   supabaseAdmin,
   paymentIntent,
 }) {
-  if (
-    paymentIntent.metadata?.payment_number !== "2"
-  ) {
+  const paymentNumber = Number(
+    paymentIntent.metadata?.payment_number
+  );
+
+  // Payment #1 is recorded by checkout.session.completed.
+  if (!paymentNumber || paymentNumber < 2) {
     return;
   }
 
@@ -356,7 +367,7 @@ async function handleSecondPaymentSucceeded({
 
   if (!clientPackageId || !userId) {
     throw new Error(
-      "Second payment is missing client package metadata."
+      "Plan payment is missing client package metadata."
     );
   }
 
@@ -366,7 +377,7 @@ async function handleSecondPaymentSucceeded({
   } = await supabaseAdmin
     .from("client_packages")
     .select(
-      "id, user_id, payment_plan, total_payments, payments_completed"
+      "id, user_id, payment_plan, total_payments, payments_completed, next_payment_date"
     )
     .eq("id", clientPackageId)
     .eq("user_id", userId)
@@ -382,44 +393,40 @@ async function handleSecondPaymentSucceeded({
     );
   }
 
-  /*
-   * Idempotency protection:
-   * if Stripe retries this webhook after we've
-   * already recorded payment #2, do nothing.
-   */
-  if (
-    Number(clientPackage.payments_completed) >= 2
-  ) {
+  // Idempotent: a retried webhook for a recorded payment changes nothing.
+  const update = updateAfterPayment(
+    clientPackage,
+    paymentNumber,
+    new Date().toISOString().slice(0, 10)
+  );
+
+  if (!update) {
     return;
   }
 
   const { error: updateError } =
     await supabaseAdmin
       .from("client_packages")
-      .update({
-        payments_completed: 2,
-        payment_status: "paid_in_full",
-        next_payment_date: null,
-        next_payment_amount_cents: null,
-        updated_at: new Date().toISOString(),
-      })
+      .update(update)
       .eq("id", clientPackageId);
 
   if (updateError) {
     throw updateError;
   }
 
+  const total = Number(clientPackage.total_payments) || paymentNumber;
+
   await queueOwnerNotification(supabaseAdmin, {
-    eventKey: `second-payment-success-${paymentIntent.id}`,
+    eventKey: `plan-payment-success-${paymentIntent.id}`,
     eventType: "second_payment_success",
-    subject: "Client second payment received",
-    body: `Second payment succeeded for client package #${clientPackageId}.`,
-    metadata: { clientPackageId, userId, paymentIntentId: paymentIntent.id },
+    subject: `Client payment ${paymentNumber} of ${total} received`,
+    body: `Payment ${paymentNumber} of ${total} succeeded for client package #${clientPackageId}.${paymentNumber >= total ? " The plan is now paid in full." : ""}`,
+    metadata: { clientPackageId, userId, paymentIntentId: paymentIntent.id, paymentNumber },
   });
 }
 
 /*
- * PAYMENT #2 FAILURE
+ * LATER PAYMENT FAILURE
  *
  * Do NOT immediately cancel the client's package.
  * We record the failed payment first so it can be
@@ -429,9 +436,11 @@ async function handleSecondPaymentFailed({
   supabaseAdmin,
   paymentIntent,
 }) {
-  if (
-    paymentIntent.metadata?.payment_number !== "2"
-  ) {
+  const paymentNumber = Number(
+    paymentIntent.metadata?.payment_number
+  );
+
+  if (!paymentNumber || paymentNumber < 2) {
     return;
   }
 
@@ -444,7 +453,7 @@ async function handleSecondPaymentFailed({
 
   if (!clientPackageId || !userId) {
     throw new Error(
-      "Failed second payment is missing client package metadata."
+      "Failed plan payment is missing client package metadata."
     );
   }
 
@@ -454,7 +463,7 @@ async function handleSecondPaymentFailed({
   } = await supabaseAdmin
     .from("client_packages")
     .select(
-      "id, user_id, payments_completed"
+      "id, user_id, payments_completed, total_payments"
     )
     .eq("id", clientPackageId)
     .eq("user_id", userId)
@@ -470,12 +479,9 @@ async function handleSecondPaymentFailed({
     );
   }
 
-  /*
-   * Don't overwrite a completed plan if Stripe
-   * sends an old/retried failure event.
-   */
+  // Ignore an old or retried failure for a payment already collected.
   if (
-    Number(clientPackage.payments_completed) >= 2
+    Number(clientPackage.payments_completed) >= paymentNumber
   ) {
     return;
   }
@@ -484,8 +490,7 @@ async function handleSecondPaymentFailed({
     await supabaseAdmin
       .from("client_packages")
       .update({
-        payment_status:
-          "second_payment_failed",
+        payment_status: `payment_${paymentNumber}_failed`,
         updated_at: new Date().toISOString(),
       })
       .eq("id", clientPackageId);
@@ -494,12 +499,14 @@ async function handleSecondPaymentFailed({
     throw updateError;
   }
 
+  const total = Number(clientPackage.total_payments) || paymentNumber;
+
   await queueOwnerNotification(supabaseAdmin, {
-    eventKey: `second-payment-failed-${paymentIntent.id}`,
+    eventKey: `plan-payment-failed-${paymentIntent.id}`,
     eventType: "payment_failed",
     subject: "Client payment needs attention",
-    body: `Second payment failed for client package #${clientPackageId}. Review Stripe and contact the client if needed.`,
-    metadata: { clientPackageId, userId, paymentIntentId: paymentIntent.id },
+    body: `Payment ${paymentNumber} of ${total} failed for client package #${clientPackageId}. Review Stripe and contact the client if needed.`,
+    metadata: { clientPackageId, userId, paymentIntentId: paymentIntent.id, paymentNumber },
   });
 }
 

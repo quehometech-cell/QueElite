@@ -1,5 +1,10 @@
 import Stripe from "stripe";
 import { createClient } from "@supabase/supabase-js";
+import {
+  hasPaymentsRemaining,
+  nextPaymentNumber,
+  updateAfterPayment,
+} from "../../../lib/installments.js";
 
 export const runtime = "nodejs";
 
@@ -72,24 +77,40 @@ async function getSavedPaymentMethod(stripe, customerId) {
   return paymentMethods.data[0].id;
 }
 
+async function recordPayment(supabaseAdmin, clientPackage, paymentNumber) {
+  const update = updateAfterPayment(
+    clientPackage,
+    paymentNumber,
+    getTodayUTC()
+  );
+  if (!update) return;
+
+  const { error } = await supabaseAdmin
+    .from("client_packages")
+    .update(update)
+    .eq("id", clientPackage.id);
+
+  if (error) throw error;
+}
+
 async function processClientPackage({
   stripe,
   supabaseAdmin,
   clientPackage,
 }) {
-  /*
-   * PAYMENT #2 ALREADY COMPLETED
-   */
-  if (Number(clientPackage.payments_completed) >= 2) {
+  if (!hasPaymentsRemaining(clientPackage)) {
     return {
       id: clientPackage.id,
       status: "already_paid",
     };
   }
 
+  const paymentNumber = nextPaymentNumber(clientPackage);
+  const totalPayments = Number(clientPackage.total_payments);
+
   /*
-   * If a second-payment PaymentIntent already
-   * exists, never create another one.
+   * If a PaymentIntent for this payment already exists,
+   * never create another one.
    */
   if (clientPackage.second_payment_intent_id) {
     const existingPaymentIntent =
@@ -97,39 +118,31 @@ async function processClientPackage({
         clientPackage.second_payment_intent_id
       );
 
-    /*
-     * Stripe says it succeeded but our database
-     * has not caught up yet.
-     */
-    if (existingPaymentIntent.status === "succeeded") {
-      const { error } = await supabaseAdmin
-        .from("client_packages")
-        .update({
-          payments_completed: 2,
-          payment_status: "paid_in_full",
-          next_payment_date: null,
-          next_payment_amount_cents: null,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", clientPackage.id);
+    const existingNumber = Number(
+      existingPaymentIntent.metadata?.payment_number
+    );
 
-      if (error) {
-        throw error;
+    // Only trust it if it belongs to the payment that is due now
+    // (old plans stored payment #2 here without a number check).
+    if (!existingNumber || existingNumber === paymentNumber) {
+      // Stripe says it succeeded but our database has not caught up yet.
+      if (existingPaymentIntent.status === "succeeded") {
+        await recordPayment(supabaseAdmin, clientPackage, paymentNumber);
+        return {
+          id: clientPackage.id,
+          status: "paid",
+          paymentNumber,
+        };
       }
 
+      // Do not create a duplicate charge. A failed payment waits for
+      // Que to follow up (he is notified by the webhook).
       return {
         id: clientPackage.id,
-        status: "paid",
+        status: existingPaymentIntent.status,
+        paymentNumber,
       };
     }
-
-    /*
-     * Do not create a duplicate charge.
-     */
-    return {
-      id: clientPackage.id,
-      status: existingPaymentIntent.status,
-    };
   }
 
   if (!clientPackage.stripe_customer_id) {
@@ -140,7 +153,7 @@ async function processClientPackage({
 
   if (!clientPackage.next_payment_amount_cents) {
     throw new Error(
-      `Client package ${clientPackage.id} does not have a second-payment amount.`
+      `Client package ${clientPackage.id} does not have a next-payment amount.`
     );
   }
 
@@ -157,50 +170,34 @@ async function processClientPackage({
 
   try {
     /*
-     * Charge payment #2 using the card/payment
-     * method saved during payment #1.
+     * Charge this payment using the card saved
+     * during payment #1.
      */
     paymentIntent = await stripe.paymentIntents.create(
       {
         amount,
         currency: "usd",
-
         customer: clientPackage.stripe_customer_id,
-
         payment_method: paymentMethodId,
-
         confirm: true,
         off_session: true,
 
         description:
-          `Get Cha Right Fitness payment 2 of 2 - ${clientPackage.package_name}`,
+          `Get Cha Right Fitness payment ${paymentNumber} of ${totalPayments} - ${clientPackage.package_name}`,
 
         metadata: {
           supabase_user_id: clientPackage.user_id,
-
-          client_package_id: String(
-            clientPackage.id
-          ),
-
-          package_id: String(
-            clientPackage.package_id
-          ),
-
-          package_weeks: String(
-            clientPackage.duration_weeks
-          ),
-
-          payment_number: "2",
-          total_payments: "2",
+          client_package_id: String(clientPackage.id),
+          package_id: String(clientPackage.package_id),
+          package_weeks: String(clientPackage.duration_weeks),
+          payment_number: String(paymentNumber),
+          total_payments: String(totalPayments),
         },
       },
       {
-        /*
-         * Stripe-level duplicate-charge
-         * protection.
-         */
+        // Stripe-level duplicate-charge protection.
         idempotencyKey:
-          `client-package-${clientPackage.id}-payment-2`,
+          `client-package-${clientPackage.id}-payment-${paymentNumber}`,
       }
     );
   } catch (error) {
@@ -208,84 +205,55 @@ async function processClientPackage({
      * Stripe may provide the failed PaymentIntent
      * when a card/payment attempt fails.
      */
-    const failedPaymentIntent =
-      error?.payment_intent;
+    const failedPaymentIntent = error?.payment_intent;
+
+    const failedUpdate = {
+      payment_status: `payment_${paymentNumber}_failed`,
+      updated_at: new Date().toISOString(),
+    };
 
     if (failedPaymentIntent?.id) {
-      const { error: updateError } =
-        await supabaseAdmin
-          .from("client_packages")
-          .update({
-            second_payment_intent_id:
-              failedPaymentIntent.id,
+      failedUpdate.second_payment_intent_id = failedPaymentIntent.id;
+    }
 
-            payment_status:
-              "second_payment_failed",
+    const { error: updateError } = await supabaseAdmin
+      .from("client_packages")
+      .update(failedUpdate)
+      .eq("id", clientPackage.id);
 
-            updated_at:
-              new Date().toISOString(),
-          })
-          .eq("id", clientPackage.id);
-
-      if (updateError) {
-        throw updateError;
-      }
-    } else {
-      const { error: updateError } =
-        await supabaseAdmin
-          .from("client_packages")
-          .update({
-            payment_status:
-              "second_payment_failed",
-
-            updated_at:
-              new Date().toISOString(),
-          })
-          .eq("id", clientPackage.id);
-
-      if (updateError) {
-        throw updateError;
-      }
+    if (updateError) {
+      throw updateError;
     }
 
     throw error;
   }
 
-  /*
-   * Store the PaymentIntent immediately.
-   * The Stripe webhook also independently
-   * processes success/failure.
-   */
-  const updateData = {
-    second_payment_intent_id:
-      paymentIntent.id,
-
-    updated_at: new Date().toISOString(),
-  };
-
   if (paymentIntent.status === "succeeded") {
-    updateData.payments_completed = 2;
-    updateData.payment_status = "paid_in_full";
-    updateData.next_payment_date = null;
-    updateData.next_payment_amount_cents = null;
+    await recordPayment(supabaseAdmin, clientPackage, paymentNumber);
   } else {
-    updateData.payment_status =
-      "second_payment_processing";
-  }
-
-  const { error: updateError } =
-    await supabaseAdmin
+    /*
+     * Store the PaymentIntent immediately.
+     * The Stripe webhook also independently
+     * processes success/failure.
+     */
+    const { error: updateError } = await supabaseAdmin
       .from("client_packages")
-      .update(updateData)
+      .update({
+        second_payment_intent_id: paymentIntent.id,
+        payment_status: `payment_${paymentNumber}_processing`,
+        updated_at: new Date().toISOString(),
+      })
       .eq("id", clientPackage.id);
 
-  if (updateError) {
-    throw updateError;
+    if (updateError) {
+      throw updateError;
+    }
   }
 
   return {
     id: clientPackage.id,
     status: paymentIntent.status,
+    paymentNumber,
     paymentIntentId: paymentIntent.id,
   };
 }
@@ -360,8 +328,6 @@ async function processSecondPayments(request) {
       `)
       .eq("status", "active")
       .eq("payment_plan", "split")
-      .eq("total_payments", 2)
-      .lt("payments_completed", 2)
       .lte("next_payment_date", today);
 
     if (duePackagesError) {
@@ -371,12 +337,15 @@ async function processSecondPayments(request) {
     /*
      * A daily run with nothing due is normal.
      */
-    if (!duePackages?.length) {
+    // Keep only plans that still have payments left.
+    const stillOwing = (duePackages || []).filter(hasPaymentsRemaining);
+
+    if (!stillOwing.length) {
       return Response.json({
         success: true,
         processed: 0,
         message:
-          "No second payments are currently due.",
+          "No plan payments are currently due.",
       });
     }
 
@@ -388,7 +357,7 @@ async function processSecondPayments(request) {
      * One failed card should not prevent another
      * client's payment from being processed.
      */
-    for (const row of duePackages) {
+    for (const row of stillOwing) {
       const coachingPackage =
         Array.isArray(row.coaching_packages)
           ? row.coaching_packages[0]

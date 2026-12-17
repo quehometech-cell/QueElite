@@ -4,43 +4,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
 
-const packages = {
-  "4": {
-    weeks: 4,
-    name: "Coaching Kickstart",
-    todayPrice: 149,
-    totalPrice: 149,
-    paymentText: "Paid in full",
-    priceLabel: "total",
-  },
+import { CHECKOUT_PACKAGES } from "../../lib/packages.js";
 
-  "6": {
-    weeks: 6,
-    name: "6-Week Coaching",
-    todayPrice: 199,
-    totalPrice: 199,
-    paymentText: "Paid in full",
-    priceLabel: "total",
-  },
-
-  "8": {
-    weeks: 8,
-    name: "Transformation Coaching",
-    todayPrice: 249,
-    totalPrice: 498,
-    paymentText: "$249 today + $249 second payment",
-    priceLabel: "to start",
-  },
-
-  "12": {
-    weeks: 12,
-    name: "Transformation Coaching",
-    todayPrice: 349,
-    totalPrice: 698,
-    paymentText: "$349 today + $349 second payment",
-    priceLabel: "to start",
-  },
-};
+const packages = CHECKOUT_PACKAGES;
 
 export default function JoinPage() {
   const router = useRouter();
@@ -136,7 +102,7 @@ export default function JoinPage() {
 
       if (data.session) {
         window.location.href =
-          `/checkout?package=${selectedPackage.weeks}`;
+          `/checkout?package=${selectedPackage.key}`;
         return;
       }
 
@@ -149,7 +115,7 @@ export default function JoinPage() {
       router.replace(
         `/login?message=${encodeURIComponent(
           "Account created. Check your email to confirm your account, then sign in."
-        )}&package=${selectedPackage.weeks}`
+        )}&package=${selectedPackage.key}`
       );
     } catch (err) {
       console.error("Join error:", err);
@@ -189,7 +155,6 @@ export default function JoinPage() {
               </span>
 
               <strong>
-                {selectedPackage.weeks}-Week{" "}
                 {selectedPackage.name}
               </strong>
 
@@ -218,7 +183,7 @@ export default function JoinPage() {
         {packageLoaded && !selectedPackage && (
           <div className="package-warning">
             No coaching package selected.{" "}
-            <a href="/pricing">
+            <a href="/online-coaching">
               Choose a package
             </a>{" "}
             before creating your account.
@@ -334,7 +299,7 @@ export default function JoinPage() {
           <a
             href={
               selectedPackage
-                ? `/login?package=${selectedPackage.weeks}`
+                ? `/login?package=${selectedPackage.key}`
                 : "/login"
             }
           >

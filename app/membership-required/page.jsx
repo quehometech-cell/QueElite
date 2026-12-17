@@ -4,36 +4,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../lib/supabase";
 
-const PACKAGES = {
-  4: {
-    weeks: 4,
-    name: "Coaching Kickstart",
-    todayPrice: 149,
-    totalPrice: 149,
-    paymentText: "Paid in full",
-  },
-  6: {
-    weeks: 6,
-    name: "6-Week Coaching",
-    todayPrice: 199,
-    totalPrice: 199,
-    paymentText: "Paid in full",
-  },
-  8: {
-    weeks: 8,
-    name: "Transformation Coaching",
-    todayPrice: 249,
-    totalPrice: 498,
-    paymentText: "$249 today + $249 second payment",
-  },
-  12: {
-    weeks: 12,
-    name: "Transformation Coaching",
-    todayPrice: 349,
-    totalPrice: 698,
-    paymentText: "$349 today + $349 second payment",
-  },
-};
+import { CHECKOUT_PACKAGES } from "../../lib/packages.js";
+
+const PACKAGES = CHECKOUT_PACKAGES;
 
 export default function MembershipRequiredPage() {
   const router = useRouter();
@@ -65,7 +38,7 @@ export default function MembershipRequiredPage() {
       return;
     }
 
-    router.push(`/checkout?package=${selectedPackage.weeks}`);
+    router.push(`/checkout?package=${selectedPackage.key}`);
   }
 
   if (!packageLoaded) {
@@ -181,7 +154,7 @@ export default function MembershipRequiredPage() {
                 fontSize: "21px",
               }}
             >
-              {selectedPackage.weeks}-Week {selectedPackage.name}
+              {selectedPackage.name}
             </div>
 
             <div
@@ -209,7 +182,7 @@ export default function MembershipRequiredPage() {
                   fontWeight: "700",
                 }}
               >
-                {selectedPackage.weeks <= 6 ? "total" : "due today"}
+                {selectedPackage.priceLabel}
               </span>
             </div>
 
@@ -262,8 +235,8 @@ export default function MembershipRequiredPage() {
                 fontSize: "14px",
               }}
             >
-              Choose a 4, 6, 8, or 12-week coaching package before continuing
-              to secure checkout.
+              Choose how you would like to pay for the 12-week program before
+              continuing to secure checkout.
             </div>
           </div>
         )}

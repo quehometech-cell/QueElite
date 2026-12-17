@@ -109,7 +109,7 @@ export default function OnlinePersonalTraining() {
             marginTop: "35px",
           }}
         >
-          <a href="/join" style={primaryButton}>
+          <a href="/online-coaching" style={primaryButton}>
             START YOUR TRANSFORMATION →
           </a>
 
@@ -376,7 +376,7 @@ export default function OnlinePersonalTraining() {
           designed around your real life.
         </p>
 
-        <a href="/join" style={primaryButton}>
+        <a href="/online-coaching" style={primaryButton}>
           START YOUR TRANSFORMATION →
         </a>
 

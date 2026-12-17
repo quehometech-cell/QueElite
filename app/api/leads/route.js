@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { sendFollowup } from "../../../lib/leadEmails.js";
 export const runtime = "nodejs";
 
 function clean(v, n = 500) {
@@ -116,13 +117,33 @@ export async function POST(req) {
     const { data, error } = await admin
       .from("leads")
       .upsert(payload, { onConflict: "email", ignoreDuplicates: false })
-      .select("id,first_name,email,phone,primary_goal,training_location,biggest_obstacle,source")
+      .select("id,created_at,first_name,email,phone,primary_goal,training_location,biggest_obstacle,source,email_consent,unsubscribed_at,unsubscribe_token,followup_step")
       .single();
 
     if (error) throw error;
     const notification = await notifyOwner(admin, data);
 
-    return Response.json({ ok: true, id: data.id, notificationQueued: Boolean(notification?.queued), notificationEmailStatus: notification?.emailStatus || "not_queued", notificationError: notification?.error || null });
+    // First follow-up email right away (only with email consent;
+    // a repeat signup never restarts the sequence).
+    let welcomeEmail = "not_sent";
+    if (data.email_consent && !data.unsubscribed_at && Number(data.followup_step) === 0) {
+      try {
+        welcomeEmail = (await sendFollowup(admin, data, 1)) ? "sent" : "held";
+      } catch (e) {
+        console.error("Welcome email failed; the daily job will retry:", e);
+        welcomeEmail = "retry_later";
+      }
+      if (welcomeEmail !== "sent") {
+        // Let the daily job send it once sending is possible.
+        await admin
+          .from("leads")
+          .update({ next_followup_at: new Date().toISOString() })
+          .eq("id", data.id)
+          .eq("followup_step", 0);
+      }
+    }
+
+    return Response.json({ ok: true, id: data.id, notificationQueued: Boolean(notification?.queued), notificationEmailStatus: notification?.emailStatus || "not_queued", notificationError: notification?.error || null, welcomeEmail });
   } catch (error) {
     console.error("lead capture", error);
     return Response.json({ error: "We couldn't save that right now. Please try again." }, { status: 500 });

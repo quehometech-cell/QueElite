@@ -14,6 +14,7 @@ import ExerciseLibrary from "../../components/member/ExerciseLibrary";
 import Habits from "../../components/member/Habits";
 import InstallApp from "../../components/InstallApp";
 import ClientMessages from "../../components/ClientMessages";
+import NotifyToggle from "../../components/NotifyToggle";
 
 const CALENDLY_URL =
   "https://calendly.com/quehometech/30min";
@@ -99,9 +100,11 @@ export default function MembersPage() {
     useState(null);
 
   useEffect(() => {
-    const savedTab = window.localStorage.getItem(
-      ACTIVE_TAB_STORAGE_KEY
-    );
+    // A notification can open a specific tab (?tab=messages).
+    const linkedTab = new URLSearchParams(window.location.search).get("tab");
+    const savedTab = (linkedTab && VALID_TABS.includes(linkedTab))
+      ? linkedTab
+      : window.localStorage.getItem(ACTIVE_TAB_STORAGE_KEY);
 
     if (savedTab && VALID_TABS.includes(savedTab)) {
       setActiveTab(savedTab);
@@ -1600,7 +1603,10 @@ export default function MembersPage() {
           )}
 
           {activeTab === "messages" && user && (
-            <ClientMessages clientId={user.id} currentUser={user} />
+            <>
+              <NotifyToggle userId={user.id} />
+              <ClientMessages clientId={user.id} currentUser={user} />
+            </>
           )}
 
           {activeTab === "workouts" &&

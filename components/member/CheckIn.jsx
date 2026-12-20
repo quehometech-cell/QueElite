@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import { notifyServer } from "../../lib/pushClient";
 
 export default function CheckIn({ user }) {
   const [checkIns, setCheckIns] = useState([]);
@@ -101,6 +102,8 @@ export default function CheckIn({ user }) {
         "id, energy_level, sleep_quality, stress_level, workouts_completed, nutrition_adherence, current_weight, wins, challenges, questions, coach_response, submitted_at"
       )
       .single();
+
+    if (!error && data?.id) notifyServer("checkin", data.id);
 
     if (error) {
       console.error("Check-in save error:", error);

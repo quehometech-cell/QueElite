@@ -1,0 +1,16 @@
+{
+  "name": "Get Cha Right Coach",
+  "short_name": "GCR Coach",
+  "description": "Add gym clients, log sessions, track progress and message clients.",
+  "id": "/coach/app",
+  "start_url": "/coach/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#172b4d",
+  "orientation": "portrait-primary",
+  "categories": ["fitness", "health", "business"],
+  "icons": [
+    {"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

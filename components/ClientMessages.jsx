@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { notifyServer } from "../lib/pushClient";
 
 export default function ClientMessages({ clientId, currentUser, isCoach = false, conversationName = "" }) {
   const [messages, setMessages] = useState([]);
@@ -86,11 +87,12 @@ export default function ClientMessages({ clientId, currentUser, isCoach = false,
     if (!body || !currentUser?.id || sending) return;
     setSending(true);
     setError("");
-    const { error: sendError } = await supabase.from("client_messages").insert({
+    const { data: saved, error: sendError } = await supabase.from("client_messages").insert({
       client_id: clientId,
       sender_id: currentUser.id,
       body,
-    });
+    }).select("id").single();
+    if (!sendError && saved?.id) notifyServer("message", saved.id);
     if (sendError) {
       setError("Your message could not be sent. Please try again.");
     } else {
@@ -187,7 +189,7 @@ const styles = {
   mine: { background: "#f4c20d", color: "#151515", borderBottomRightRadius: 4 },
   theirs: { background: "#242424", color: "#f4f4f4", borderBottomLeftRadius: 4 },
   sender: { display: "block", fontSize: 10, fontWeight: 800, opacity: 0.72, marginBottom: 4, textTransform: "uppercase", letterSpacing: 0.6 },
-  messageText: { margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.5, fontSize: 14 },
+  messageText: { margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.5, fontSize: 14, color: "inherit" },
   time: { display: "block", marginTop: 7, fontSize: 10, opacity: 0.68, textAlign: "right" },
   composer: { display: "flex", alignItems: "flex-end", gap: 10, borderTop: "1px solid #282828", paddingTop: 16 },
   input: { flex: 1, minWidth: 0, resize: "vertical", minHeight: 48, maxHeight: 150, borderRadius: 12, border: "1px solid #383838", background: "#191919", color: "#fff", padding: "12px 14px", font: "inherit", outlineColor: "#f4c20d" },

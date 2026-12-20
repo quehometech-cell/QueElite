@@ -105,7 +105,8 @@ export default function LoginPage() {
       }
 
       if (["coach", "admin"].includes(profile?.role)) {
-        router.replace("/coach");
+        const next = new URLSearchParams(window.location.search).get("next");
+        router.replace(next === "/coach/app" ? "/coach/app" : "/coach");
       } else {
         const { data: workspaceClient } = await supabase
           .from("workspace_members")

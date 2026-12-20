@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Corrective Strength & Performance Coaching | Get Cha Right Fitness",
+  title: { absolute: "Personal Trainer in Villa Rica, GA & Online Coaching | Get Cha Right Fitness" },
   description: "Build strength, improve movement, and train with confidence through corrective exercise, performance coaching, and nutrition support in West Atlanta or online.",
   alternates: { canonical: "/" },
   openGraph: { title: "Get Cha Right Fitness | Personal Training & Online Coaching", description: "Personalized strength, mobility, and fitness coaching in Villa Rica and west Atlanta.", url: "https://www.getcharightfitness.com", siteName: "Get Cha Right Fitness", type: "website" }

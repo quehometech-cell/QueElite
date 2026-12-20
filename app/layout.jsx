@@ -3,6 +3,7 @@ import PWARegister from "../components/PWARegister";
 import LeadAssistant from "../components/LeadAssistant";
 import "./brand-theme.css";
 import "./button-contrast.css";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata = {
   metadataBase: new URL("https://www.getcharightfitness.com"),
@@ -62,6 +63,7 @@ export default function RootLayout({ children }) {
           @media (min-width: 768px) { .site-action-bar { display:none !important; } body { padding-bottom:0; } }
         `}</style>
         </MarketingChrome>
+        <Analytics />
       </body>
     </html>
   );

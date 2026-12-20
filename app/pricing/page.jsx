@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Personal Training Packages",
-  description: "Compare online corrective and nutrition coaching, hybrid performance coaching, and the eight-week strength and nutrition reset from Get Cha Right Fitness.",
+  description: "Compare coaching options from Get Cha Right Fitness: the 12-week online strength and nutrition program, hybrid coaching, and in-person training in Villa Rica and west Atlanta.",
   alternates: { canonical: "/pricing" }
 };
 

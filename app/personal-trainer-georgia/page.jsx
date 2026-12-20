@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Personal Trainer in Villa Rica & West Atlanta, GA | Get Cha Right Fitness",
+  title: "Personal Trainer in Villa Rica & West Atlanta, GA",
   description:
     "Personal training in Villa Rica and West Atlanta, Georgia, plus online coaching anywhere. Get personalized strength training, mobility work, fat-loss support, nutrition guidance, and hybrid coaching.",
   alternates: {

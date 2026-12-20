@@ -11,6 +11,8 @@ export default function sitemap() {
     { url: `${baseUrl}/calculator`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/services`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/online-coaching`, changeFrequency: "monthly", priority: 1 },
+    { url: `${baseUrl}/for-coaches`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/pricing`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.8 },
     {
@@ -48,12 +50,6 @@ export default function sitemap() {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/join`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
     },
   ];
 }

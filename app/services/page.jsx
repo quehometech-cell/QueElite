@@ -1,3 +1,10 @@
+export const metadata = {
+  title: "Personal Training Services: In-Person, Online & Hybrid",
+  description: "1-on-1 personal training in Villa Rica and west Atlanta, online personal training anywhere, and a free 3-day coaching preview with Coach Que.",
+  alternates: { canonical: "/services" },
+  openGraph: { title: "Personal Training Services: In-Person, Online & Hybrid | Get Cha Right Fitness", description: "1-on-1 personal training in Villa Rica and west Atlanta, online personal training anywhere, and a free 3-day coaching preview with Coach Que.", url: "https://www.getcharightfitness.com/services", siteName: "Get Cha Right Fitness", type: "website" },
+};
+
 const services=[
   {title:"1-on-1 Personal Training",text:"Hands-on coaching built around your goals, fitness level, schedule, and movement needs. Available in the Villa Rica and west Atlanta area."},
   {title:"Online Personal Training",text:"Get your workouts, progression, mobility work, nutrition guidance, and accountability through your phone. Train at home or in your own gym."},

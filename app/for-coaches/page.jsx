@@ -1,3 +1,10 @@
+export const metadata = {
+  title: "Client Coaching Platform for Personal Trainers",
+  description: "Manage clients, programs, check-ins, and progress in one coaching platform built by a personal trainer. Plans from $19 a month.",
+  alternates: { canonical: "/for-coaches" },
+  openGraph: { title: "Client Coaching Platform for Personal Trainers | Get Cha Right Fitness", description: "Manage clients, programs, check-ins, and progress in one coaching platform built by a personal trainer. Plans from $19 a month.", url: "https://www.getcharightfitness.com/for-coaches", siteName: "Get Cha Right Fitness", type: "website" },
+};
+
 export default function CoachPlatform() {
   const plans = [
     ["Starter", "$19", "Up to 5 clients"],

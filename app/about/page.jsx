@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "About Que Kirby | Get Cha Right Fitness",
+  title: "About Que Kirby",
   description: "Meet Que Kirby, U.S. Army veteran and ISSA-certified coach in personal training, corrective exercise, strength and conditioning, and nutrition.",
   alternates: { canonical: "/about" },
 };

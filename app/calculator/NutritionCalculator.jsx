@@ -42,7 +42,7 @@ export default function NutritionCalculator() {
     try { await navigator.clipboard.writeText(summary); setCopyStatus('Results copied. You can paste them into your notes or a message to Que.'); }
     catch { setCopyStatus('Copy is unavailable in this browser. You can select the results below or take a screenshot.'); }
   }
-  return <main className={styles.page}>
+  return <main className={`${styles.page} calc-dark`}>
     <nav className={styles.nav} aria-label="Main navigation"><a className={styles.brand} href="/">GET CHA RIGHT</a><div><a href="/services">Services</a><a href="/pricing">Coaching</a><a href="/members">Members</a></div></nav>
     <div className={styles.wrap}>
       <header className={styles.hero}><p className={styles.eyebrow}>FREE NUTRITION TOOL</p><h1>Find your starting<br /><span>calories & macros.</span></h1><p>Build muscle. Fuel your training. Work toward less body fat. Get a practical starting estimate, then adjust with real progress.</p><div className={styles.tags}><span>No sign-up needed</span><span>US + metric units</span><span>Built for adults</span></div></header>

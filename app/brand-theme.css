@@ -709,3 +709,116 @@ body .gcr-coach .gcr-coach-shell {
  .gcr-public .gcr-login-page { padding:18px !important; }
  .gcr-public .gcr-login-page h1 { font-size:clamp(30px,8vw,38px) !important; }
 }
+
+/* ------------------------------------------------------------------
+   Readability pass (Dec 2026)
+   Keeps the gold / navy brand but makes every text readable:
+   - deep gold (#7b611d) for small gold text on light backgrounds
+   - brand gold stays for fills, buttons, and text on dark backgrounds
+   - legacy black cards on light pages become white cards
+   React writes inline styles without spaces ("background:#111"),
+   so these selectors match that form.
+------------------------------------------------------------------- */
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page):not(.gcr-member):not(.gcr-coach):not(.calc-dark)
+  :is(div,section,article,aside,li,details):is(
+    [style*="background:#111"],[style*="background:#080808"],[style*="background:#101010"],
+    [style*="background:#0b0b0b"],[style*="background:#0B0B0B"],[style*="background:#161616"],
+    [style*="background:#1a1a1a"],[style*="background:#1A1A1A"],[style*="background:#1b1b1b"],
+    [style*="background:#1B1B1B"],[style*="background:#050505"],[style*="background:#0c0c0c"]) {
+  background:#ffffff !important; border-color:#e4e7ec !important; color:#17212f !important;
+  box-shadow:0 8px 28px rgba(16,24,40,.06);
+}
+/* Text inside those cards: headings navy, body copy readable gray. */
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page):not(.gcr-member):not(.gcr-coach):not(.calc-dark) > section :is(h1,h2,h3,h4),
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page):not(.gcr-member):not(.gcr-coach):not(.calc-dark)
+  :is(div,section,article,aside,li,details):is(
+    [style*="background:#111"],[style*="background:#080808"],[style*="background:#101010"],
+    [style*="background:#0b0b0b"],[style*="background:#0B0B0B"],[style*="background:#161616"],
+    [style*="background:#1a1a1a"],[style*="background:#1A1A1A"],[style*="background:#1b1b1b"],
+    [style*="background:#1B1B1B"],[style*="background:#050505"],[style*="background:#0c0c0c"]) :is(h1,h2,h3,h4,strong,b,label) { color:#172b4d !important; }
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page):not(.gcr-member):not(.gcr-coach):not(.calc-dark) > section :is(p,li,small,span,div,td):is(
+    [style*="color:#fff"],[style*="color:#FFF"],[style*="color:#ddd"],[style*="color:#DDD"],
+    [style*="color:#ccc"],[style*="color:#bbb"],[style*="color:#BBB"],[style*="color:#bdbdbd"],
+    [style*="color:#aaa"],[style*="color:#AAA"],[style*="color:#999"],[style*="color:#888"],
+    [style*="color:#777"],[style*="color:#eee"],[style*="color:#B8B8B8"],[style*="color:#b8b8b8"]) {
+  color:#475467 !important;
+}
+/* Outline links with white text and no fill (e.g. "Coach login") become navy. */
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page):not(.gcr-member):not(.gcr-coach):not(.calc-dark)
+  a:is([style*="color:#fff"],[style*="color:#FFF"]):not([style*="background"]) {
+  color:#172b4d !important; border-color:#c9ced6 !important; background:#ffffff !important;
+}
+/* Dark buttons keep their dark fill with white text. */
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page):not(.gcr-member):not(.gcr-coach):not(.calc-dark)
+  a:is([style*="background:#111"],[style*="background:#1B1B1B"],[style*="background:#1b1b1b"],[style*="background:#050505"]) {
+  background:#172b4d !important; color:#ffffff !important; border-color:#172b4d !important;
+}
+/* Gold text on light backgrounds: large headings use a darker gold, small text a deep gold. */
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page):not(.gcr-member):not(.gcr-coach):not(.calc-dark)
+  :is(h1,h2,h3) :is([style*="color:#F4C20D"],[style*="color:#f4c20d"],[style*="color:#FFD43B"]) {
+  color:#9a7418 !important;
+}
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page):not(.gcr-member):not(.gcr-coach):not(.calc-dark)
+  :is(p,span,small,div,li,strong,label):is([style*="color:#F4C20D"],[style*="color:#f4c20d"],[style*="color:#FFD43B"]):not([style*="background:#F4C20D"]):not([style*="background:#f4c20d"]) {
+  color:#7b611d !important;
+}
+.gcr-public > main:not(.gcr-home):not(.pricing-page):not(.online-page):not(.gcr-member):not(.gcr-coach):not(.calc-dark) > section > p:first-child {
+  color:#7b611d !important;
+}
+
+/* The calorie calculator is designed dark: keep it fully dark and readable. */
+.gcr-public > main.calc-dark.calc-dark.calc-dark.calc-dark.calc-dark { background:#070707 !important; color:#f7f7f7 !important; }
+.gcr-public > main.calc-dark.calc-dark.calc-dark.calc-dark.calc-dark :is(h1,h2,h3,h4,label,legend,strong,dd) { color:#f7f7f7 !important; }
+.gcr-public > main.calc-dark.calc-dark.calc-dark.calc-dark.calc-dark :is(p,li,small,span,dt) { color:#c2c2c2 !important; }
+.gcr-public > main.calc-dark.calc-dark.calc-dark.calc-dark.calc-dark :is(h1 span,[class*="eyebrow"],[class*="calories"] strong) { color:#f4c20d !important; }
+.gcr-public > main.calc-dark.calc-dark.calc-dark.calc-dark.calc-dark [class*="primary"],
+.gcr-public > main.calc-dark.calc-dark.calc-dark.calc-dark.calc-dark [class*="selected"] { color:#080808 !important; }
+
+/* Readability pass: pages with their own styles */
+/* Online coaching */
+.online-page .online-hero h1 { color:#ffffff !important; }
+.online-page #investment h2,
+.online-page #investment .commitment-note strong { color:#ffffff !important; }
+.online-page section:not(.online-hero):not(#investment) .section-kicker { color:#7b611d !important; }
+.online-page :is(.approach-grid, .phase-grid .phase-top, .bonus-grid) article span,
+.online-page .phase-grid article .phase-top span { color:#7b611d !important; }
+/* Pricing */
+.pricing-page .plan-price small { color:#596579 !important; }
+.pricing-page .pricing-brand small,
+.pricing-page .pricing-header nav a,
+.pricing-page .pricing-eyebrow,
+.pricing-page .commitment-number { color:#7b611d !important; }
+.pricing-page :is(.pricing-hero h1, .pricing-bottom h2) em { color:#9a7418 !important; }
+/* Homepage */
+.gcr-header .gcr-brand small,
+.gcr-home .hero .eyebrow,
+.gcr-home .section-heading .eyebrow,
+.gcr-home .dark-band .eyebrow,
+.gcr-home .goal-card .goal-number,
+.gcr-home .feature-list span,
+.gcr-home .steps-grid article span { color:#7b611d !important; }
+.gcr-home .hero h1 em,
+.gcr-home .section-heading h2 em,
+.gcr-home .dark-band h2 em { color:#9a7418 !important; }
+.gcr-home .section-heading > p,
+.gcr-home .feature-list p,
+.gcr-home .steps-grid article p,
+.gcr-home .review-grid footer span { color:#596579 !important; }
+/* Calculator: keep its gold buttons gold */
+.gcr-public > main.calc-dark.calc-dark.calc-dark.calc-dark.calc-dark :is([class*="primary"],[class*="selected"]) {
+  background:#f4c20d !important; color:#080808 !important; border-color:#f4c20d !important;
+}
+.gcr-home .dark-band p,
+.gcr-home .coach-band p { color:#596579 !important; }
+.gcr-home :is(.dark-band, .coach-band) a.text-link,
+.gcr-home .coach-band .eyebrow,
+.gcr-home > section.section > .eyebrow,
+.gcr-footer .gcr-brand small { color:#7b611d !important; }
+.gcr-home .coach-band h2 em { color:#9a7418 !important; }
+.gcr-home .final-cta h2 em { color:#17212f !important; }
+.gcr-home .final-cta a.button:not(.button-gold):not(.button-dark) { color:#17212f !important; border-color:#17212f !important; }
+.online-page .final-section > small { color:#475467 !important; }
+
+/* Signup and checkout screens are designed dark: keep their headings white. */
+.gcr-public > main:is(.join-page,.page):not(.x1):not(.x2):not(.x3):not(.x4):not(.x5):not(.x6):not(.x7) :is(h1,h2,h3) { color:#ffffff !important; }
+.gcr-public > main.join-page:not(.x1):not(.x2):not(.x3):not(.x4):not(.x5):not(.x6):not(.x7) .join-card > p { color:#c2c2c2 !important; }

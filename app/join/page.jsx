@@ -309,6 +309,11 @@ export default function JoinPage() {
       </section>
 
       <style jsx>{`
+        .join-page,
+        .join-page :global(*) {
+          box-sizing: border-box;
+        }
+
         .join-page {
           min-height: 100vh;
           width: 100%;

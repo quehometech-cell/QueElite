@@ -17,7 +17,7 @@ export default function LeadAssistant(){
  const [open,setOpen]=useState(false),[step,setStep]=useState(0),[form,setForm]=useState({first_name:"",email:"",phone:"",email_consent:false,sms_consent:false}),[busy,setBusy]=useState(false),[error,setError]=useState("");
  useEffect(()=>{if(!hidden&&new URLSearchParams(window.location.search).get("preview")==="1")setOpen(true)},[hidden]);
  if(hidden)return null;
- const gold="#F4C20D",muted="#B8B8B8";
+ const gold="#F4C20D",muted="#475467";
  function choose(v){setForm(f=>({...f,[steps[step].key]:v}));setStep(s=>s+1)}
  async function submit(e){
   e.preventDefault();setBusy(true);setError("");
@@ -55,4 +55,4 @@ export default function LeadAssistant(){
  </>;
 }
 const input={boxSizing:"border-box",width:"100%",margin:"6px 0",padding:12,borderRadius:10,border:"1px solid #333",background:"#080808",color:"#fff",fontSize:16};
-const label={display:"flex",gap:8,fontSize:13,color:"#B8B8B8",margin:"10px 0"};
+const label={display:"flex",gap:8,fontSize:13,color:"#475467",margin:"10px 0"};

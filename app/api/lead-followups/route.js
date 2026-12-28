@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
  *    new leads from the last day and personal follow-ups due today.
  */
 
-const CLOSED_STATUSES = ["enrolled", "not_now", "closed", "client"];
+const CLOSED_STATUSES = ["enrolled", "not_now", "closed", "client", "customer"];
 const LEAD_FIELDS =
   "id, created_at, first_name, email, phone, primary_goal, training_location, biggest_obstacle, source, email_consent, sms_consent, lead_status, followup_step, next_followup_at, unsubscribed_at, unsubscribe_token";
 

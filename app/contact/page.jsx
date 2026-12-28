@@ -4,6 +4,7 @@ export const metadata = {
   alternates: { canonical: "/contact" },
 };
 const plans = {
+  "hybrid-performance": "Hybrid Performance Coaching ($249/month)",
   personalized: "Personalized Coaching ($249/month)",
   hybrid: "Premium Hybrid Coaching ($499/month)",
   foundation: "Foundation Training ($99/month)",

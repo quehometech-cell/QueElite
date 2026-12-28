@@ -90,7 +90,7 @@ export default function OnboardingPage() {
         const { data: workspaceMembership } = await supabase
           .from("workspace_members")
           .select("workspace_id, status, coach_workspaces(subscription_status)")
-          .eq("user_id", user.id)
+          .eq("user_id", currentUser.id)
           .eq("workspace_role", "client")
           .eq("status", "active")
           .maybeSingle();

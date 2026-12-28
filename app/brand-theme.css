@@ -822,3 +822,15 @@ body .gcr-coach .gcr-coach-shell {
 /* Signup and checkout screens are designed dark: keep their headings white. */
 .gcr-public > main:is(.join-page,.page):not(.x1):not(.x2):not(.x3):not(.x4):not(.x5):not(.x6):not(.x7) :is(h1,h2,h3) { color:#ffffff !important; }
 .gcr-public > main.join-page:not(.x1):not(.x2):not(.x3):not(.x4):not(.x5):not(.x6):not(.x7) .join-card > p { color:#c2c2c2 !important; }
+
+/* Coach & member portals on phones (Dec 2026)
+   - padding is included in widths, so nothing runs off the screen
+   - gold status pills ("0 pending", "Active") are readable */
+.gcr-coach-shell, .gcr-coach-shell *, .gcr-coach-sidebar { box-sizing: border-box; }
+.gcr-public [style*="background:#2b2615"],
+.gcr-public [style*="background: rgb(43, 38, 21)"] {
+  background: #fbf3d9 !important;
+  color: #7b611d !important;
+  border-color: #e9d9a6 !important;
+}
+.gcr-public span[style*="background:#2b2615"][style*="font-size:8px"] { font-size: 11px !important; }
